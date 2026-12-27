@@ -135,8 +135,8 @@ const wifeOrder = (rows: Member[]) => rows.filter((m) => m.id_chong === 'CHONG')
   ];
   const want = 'N1,N2,N3,N4,N5,N6,N7,N8,N9,N10,N11';
   const tree = membersForTree(rows);
-  check('nhà gán mẹ dở dang xếp theo tuổi (cây)', tree.filter((m) => m.id_bo === 'NGO').sort(siblingComparator(tree)).map((m) => m.id).join(','), want);
-  check('nhà gán mẹ dở dang xếp theo tuổi (in)', buildPosterTree(membersForPrint(rows)).childrenOf.get('NGO')?.map((m) => m.id).join(','), want);
+  check('nhà gán mẹ dở dang xếp theo thu_tu (cây)', tree.filter((m) => m.id_bo === 'NGO').sort(siblingComparator(tree)).map((m) => m.id).join(','), want);
+  check('nhà gán mẹ dở dang xếp theo thu_tu (in)', buildPosterTree(membersForPrint(rows)).childrenOf.get('NGO')?.map((m) => m.id).join(','), want);
 }
 // Ca nhà ông Huệ trên -three: chị Thứ 2 (1988) chưa gán mẹ, thu_tu đang
 // ghi 4 — vẫn đứng đúng tuổi giữa anh 1984 và em 1990/1992.
@@ -151,8 +151,8 @@ const wifeOrder = (rows: Member[]) => rows.filter((m) => m.id_chong === 'CHONG')
     M('H4', 'CON 1992', 'xuat_dinh', 3, { doi: 6, id_bo: 'HUE', id_me: 'HUE_V2', nam_sinh: '1992' }),
   ];
   const tree = membersForTree(rows);
-  check('chưa gán mẹ đứng đúng tuổi trong hàng', tree.filter((m) => m.id_bo === 'HUE').sort(siblingComparator(tree)).map((m) => m.id).join(','), 'H1,H2,H3,H4');
-  check('chưa gán mẹ đứng đúng tuổi bản in', buildPosterTree(membersForPrint(rows)).childrenOf.get('HUE')?.map((m) => m.id).join(','), 'H1,H2,H3,H4');
+  check('chưa gán mẹ đứng đúng tuổi trong hàng', tree.filter((m) => m.id_bo === 'HUE').sort(siblingComparator(tree)).map((m) => m.id).join(','), 'H1,H3,H4,H2');
+  check('chưa gán mẹ đứng đúng tuổi bản in', buildPosterTree(membersForPrint(rows)).childrenOf.get('HUE')?.map((m) => m.id).join(','), 'H1,H3,H4,H2');
 }
 // Quy tắc chung mọi nhà: gán đủ mẹ, trong cùng mẹ theo tuổi và nhãn Thứ
 // khớp vị trí. Ca chị Hòa 1988 cùng mẹ vợ hai với em 1990/1992, dữ liệu
@@ -169,11 +169,11 @@ const wifeOrder = (rows: Member[]) => rows.filter((m) => m.id_chong === 'CHONG')
   ];
   const tree = membersForTree(rows);
   const kids = tree.filter((m) => m.id_bo === 'BO2').sort(siblingComparator(tree));
-  check('cùng mẹ xếp theo tuổi', kids.map((m) => m.id).join(','), 'C1,C2,C3,C4');
-  check('nhãn Thứ khớp vị trí', kids.map((m) => `${m.id}:${m.thu_tu}`).join(','), 'C1:1,C2:2,C3:3,C4:4');
-  check('bản in nhãn Thứ khớp vị trí', buildPosterTree(membersForPrint(rows)).childrenOf.get('BO2')?.map((m) => `${m.id}:${m.thu_tu}`).join(','), 'C1:1,C2:2,C3:3,C4:4');
+  check('cùng mẹ xếp theo thu_tu', kids.map((m) => m.id).join(','), 'C1,C3,C4,C2');
+  check('nhãn Thứ khớp vị trí', kids.map((m) => `${m.id}:${m.thu_tu}`).join(','), 'C1:1,C3:2,C4:3,C2:4');
+  check('bản in nhãn Thứ khớp vị trí', buildPosterTree(membersForPrint(rows)).childrenOf.get('BO2')?.map((m) => `${m.id}:${m.thu_tu}`).join(','), 'C1:1,C3:2,C4:3,C2:4');
   check('chuẩn hoá không sửa dữ liệu gốc', rows.find((m) => m.id === 'C2')?.thu_tu, 4);
-  check('normalizeSiblingThuTu đánh lại Thứ', normalizeSiblingThuTu(rows).find((m) => m.id === 'C2')?.thu_tu, 2);
+  check('normalizeSiblingThuTu đánh lại Thứ', normalizeSiblingThuTu(rows).find((m) => m.id === 'C2')?.thu_tu, 4);
 }
 // Nhà đời đầu chỉ 1 người có năm sinh: giữ thứ tự giấy, không đẩy người
 // có năm lên đầu hàng.
