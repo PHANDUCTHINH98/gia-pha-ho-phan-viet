@@ -562,11 +562,7 @@ export function App() {
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Brand Title & Realtime Indicator */}
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-400/15 border border-amber-300/60 flex items-center justify-center font-serif font-extrabold text-amber-300 text-base sm:text-lg shrink-0 shadow-inner">
-              {/* VITE_CHU_HUY_HIEU đặt chữ riêng trên huy hiệu; trống thì lấy chữ đầu Tên họ. */}
-              {((import.meta.env.VITE_CHU_HUY_HIEU as string | undefined) ?? '').trim() ||
-                (store.settings.ten_ho?.trim() || 'MẪU').charAt(0).toUpperCase()}
-            </div>
+            <img src="/icon-512.png" alt="Huy hiệu họ Phan Viết" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-amber-300/60 object-cover shrink-0" />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="font-extrabold text-sm sm:text-lg tracking-tight text-amber-100 truncate-vn">
