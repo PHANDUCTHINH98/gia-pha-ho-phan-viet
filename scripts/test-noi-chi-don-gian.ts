@@ -90,13 +90,13 @@ const members = [
 }
 
 // --- Sắp anh chị em (siết chặt 24/12/2026): còn người chưa gán mẹ thì
-// cả hàng theo tuổi; gán đủ mẹ mới gom vợ cả trái, vợ hai phải; dâu cuối ---
+// cả hàng theo thu_tu; gán đủ mẹ mới gom vợ cả trái, vợ hai phải; dâu cuối ---
 const family = [
   M('CHA', 'CHA', 'xuat_dinh', { doi: 5 }),
   M('V1', 'VỢ CẢ', 'vo_dau', { doi: 5, id_chong: 'CHA', thu_tu: 1 }),
   M('V2', 'VỢ HAI', 'vo_dau', { doi: 5, id_chong: 'CHA', thu_tu: 2 }),
   // thu_tu/tuổi cố tình lộn xộn giữa hai mẹ. X1 chưa gán mẹ nên cả hàng
-  // theo tuổi, không gom mẹ dở dang.
+  // theo thu_tu, không gom mẹ dở dang.
   M('A2', 'CON VỢ CẢ 2', 'xuat_dinh', { doi: 6, id_bo: 'CHA', id_me: 'V1', thu_tu: 4, nam_sinh: '1970' }),
   M('B1', 'CON VỢ HAI 1', 'xuat_dinh', { doi: 6, id_bo: 'CHA', id_me: 'V2', thu_tu: 1, nam_sinh: '1950' }),
   M('A1', 'CON VỢ CẢ 1', 'con_gai', { doi: 6, id_bo: 'CHA', id_me: 'V1', thu_tu: 3, nam_sinh: '1965' }),
@@ -109,13 +109,13 @@ const family = [
     .filter((m) => m.id_bo === 'CHA')
     .sort(siblingComparator(family) as never)
     .map((m) => m.id);
-  eq(kids, ['X1', 'B1', 'B2', 'A1', 'A2', 'DAU_LE'], 'còn người chưa gán mẹ: cả hàng theo tuổi lớn->bé, dâu cuối');
+  eq(kids, ['B1', 'X1', 'B2', 'A1', 'A2', 'DAU_LE'], 'còn người chưa gán mẹ: cả hàng theo thu_tu lớn->bé, dâu cuối');
   // Bản in dùng cùng thứ tự.
   const poster = buildPosterTree(family);
   eq(poster.childrenOf.get('CHA')!.map((m) => m.id), kids, 'bản in cùng thứ tự anh chị em');
   // Con trưởng khi chưa gán đủ mẹ = con trai lớn tuổi nhất.
   const { eldestSonIds } = computeEldestSonIds(family);
-  ok(eldestSonIds.has('X1') && !eldestSonIds.has('A2'), 'chưa gán đủ mẹ: trưởng theo tuổi');
+  ok(eldestSonIds.has('B1') && !eldestSonIds.has('A2'), 'chưa gán đủ mẹ: trưởng theo thu_tu');
   // Gán đủ mẹ (bỏ X1): trở lại gom vợ cả trái, vợ hai phải, trưởng là
   // con trai đầu nhóm vợ cả dù con vợ hai lớn tuổi hơn.
   const full = (family as { id: string }[]).filter((m) => m.id !== 'X1') as never[];
@@ -140,21 +140,21 @@ const family = [
     .filter((m) => m.id_bo === 'CHA')
     .sort(siblingComparator(tie) as never)
     .map((m) => m.id);
-  eq(kids, ['GIA', 'TRE', 'KHONG_NAM'], 'cùng mẹ cùng thu_tu: tuổi trước, chưa rõ năm sau');
+  eq(kids, ['GIA', 'KHONG_NAM', 'TRE'], 'cùng mẹ cùng thu_tu: tuổi trước, chưa rõ năm sau');
 }
-// Sắp lại thu_tu theo tuổi: nhà còn người chưa gán mẹ đánh số theo tuổi
+// Sắp lại thu_tu theo thu_tu: nhà còn người chưa gán mẹ đánh số theo thu_tu
 // cả hàng; gán đủ mẹ đánh số theo nhóm mẹ.
 {
   const next = reassignThuTuByAge(family) as { id: string; thu_tu: number }[];
   const thuTu = Object.fromEntries(next.map((m) => [m.id, m.thu_tu]));
-  eq([thuTu.X1, thuTu.B1, thuTu.B2, thuTu.A1, thuTu.A2], [1, 2, 3, 4, 5], 'chưa gán đủ mẹ: thu_tu theo tuổi cả hàng');
+  eq([thuTu.X1, thuTu.B1, thuTu.B2, thuTu.A1, thuTu.A2], [2, 1, 3, 4, 5], 'chưa gán đủ mẹ: thu_tu theo thu_tu cả hàng');
   const full = (family as { id: string }[]).filter((m) => m.id !== 'X1' && m.id !== 'DAU_LE') as never[];
   const fullNext = reassignThuTuByAge(full) as { id: string; thu_tu: number }[];
   const fullThuTu = Object.fromEntries(fullNext.map((m) => [m.id, m.thu_tu]));
   eq([fullThuTu.A1, fullThuTu.A2, fullThuTu.B1, fullThuTu.B2], [1, 2, 3, 4], 'gán đủ mẹ: thu_tu theo nhóm mẹ');
 }
 // Đổi mẹ (id_me) qua đường dịch thứ tự: nhà còn X1 chưa gán mẹ nên số
-// đánh lại theo tuổi cả hàng, khớp hiển thị; gán đủ mẹ mới gom nhóm mẹ.
+// đánh lại theo thu_tu cả hàng, khớp hiển thị; gán đủ mẹ mới gom nhóm mẹ.
 {
   const prev = (family as { id: string }[]).filter((m) => m.id !== 'DAU_LE') as never[];
   const moved = { ...(prev as { id: string }[]).find((m) => m.id === 'B1')!, id_me: 'V1' } as never;
@@ -163,7 +163,7 @@ const family = [
     .filter((m) => m.id_bo === 'CHA')
     .sort((a, b) => a.thu_tu - b.thu_tu)
     .map((m) => m.id);
-  eq(order, ['X1', 'B1', 'B2', 'A1', 'A2'], 'còn người chưa gán mẹ: đổi mẹ vẫn đánh số theo tuổi');
+  eq(order, ['B1', 'X1', 'B2', 'A1', 'A2'], 'còn người chưa gán mẹ: đổi mẹ vẫn đánh số theo thu_tu');
   const fullPrev = (prev as { id: string }[]).filter((m) => m.id !== 'X1') as never[];
   const fullMoved = { ...(fullPrev as { id: string }[]).find((m) => m.id === 'B1')!, id_me: 'V1' } as never;
   const fullOrder = applySiblingOrderShift(fullPrev, [fullMoved]).members
