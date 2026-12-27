@@ -448,7 +448,7 @@ export function App() {
   // client-side by the store (serverless auth is a later step).
   if (store.role === 'guest') {
     return (
-      <div className="h-dvh w-screen flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#fff3d6_0%,#f7ead0_55%,#ecd9ae_100%)] text-stone-900 px-4">
+      <div className="h-dvh w-screen flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#f9e29c_0%,#eec25e_55%,#c98a2b_100%)] text-stone-900 px-4">
         <div className="relative w-full max-w-xl">
           <img
             src="/images/ui-title-banner.png"
@@ -465,7 +465,7 @@ export function App() {
               </span>
             ) : null}
           </h1>
-          <p className="font-thu-phap mt-4 text-[2rem] sm:text-4xl font-bold leading-snug text-black [text-shadow:0_1px_0_rgba(255,220,140,0.45)]">
+          <p className="font-thu-phap mt-4 text-[2rem] sm:text-4xl font-bold leading-snug text-amber-100 [text-shadow:0_1px_0_rgba(255,220,140,0.45)]">
             “{cauDaoHieu}”
           </p>
           <button
