@@ -57,8 +57,7 @@ const anhMoi = readFileSync('src/features/in-moi/ban-in-vr6/xuatAnhVr6.ts', 'utf
 check('bản in nhà thờ truyền khungCoSanChu', pe.includes("import('../features/in-moi/ban-in-vr6/xuatAnhVr6')") && /khungCoSanChu: KHUNG_IN_CO_SAN_CHU/.test(anhMoi));
 
 const app = readFileSync('src/App.tsx', 'utf8');
-check('huy hiệu đọc VITE_CHU_HUY_HIEU', app.includes('VITE_CHU_HUY_HIEU'));
-check('huy hiệu vẫn lấy chữ đầu Tên họ khi trống', app.includes("charAt(0).toUpperCase()"));
+check('huy hiệu tộc là thẻ img /icon-512.png', app.includes('<img src="/icon-512.png"'));check('huy hiệu tộc có alt Huy hiệu họ Phan Viết', app.includes('alt="Huy hiệu họ Phan Viết"'));
 // Lệnh 037: nút khiên trên thanh trên cùng đã bỏ; nút Tiến độ nằm trong hộp
 // Xác nhận, cho cả Admin và Thành viên (Thành viên chỉ xem; kiểm ở test 037).
 check('có lối mở Tiến độ xác nhận', app.includes('setConfirmationProgressOpen(true)'));
