@@ -308,7 +308,7 @@ export function compareSiblings(a: Member, b: Member, order?: MotherWifeOrder): 
   const mb = motherRank(b, order);
   // Một trong hai chưa gán mẹ (hoặc cả hai): so theo tuổi, không gom mẹ.
   if (order && (ma === Number.MAX_SAFE_INTEGER || mb === Number.MAX_SAFE_INTEGER)) {
-    return compareByAge(a, b);
+    return (a.thu_tu || 999) -  (b.thu_tu || 999) ||  compareByAge(a, b);
   }
   if (ma !== mb) return ma - mb;
   // Cùng mẹ nhưng khác id_me (vd hai hồ sơ mẹ trùng / mẹ không phải vợ bố):
@@ -331,8 +331,7 @@ const byThuTu = (a: Member, b: Member): number =>
 
 /** Xếp theo tuổi khi đủ từ 2 năm sinh; ít hơn thì giữ thứ tự giấy thu_tu. */
 function sortByAgeIfDated(kids: Member[]): Member[] {
-  const dated = kids.filter((k) => birthYearOf(k) !== null).length;
-  return [...kids].sort(dated >= 2 ? compareByAge : byThuTu);
+  return [...kids].sort(byThuTu);
 }
 
 /**
@@ -983,7 +982,7 @@ export function reassignThuTuByAge(members: Member[]): Member[] {
     if (kids.some((k) => motherRank(k, order) === Number.MAX_SAFE_INTEGER)) {
       const dated = kids.filter((k) => birthYearOf(k) !== null).length;
       const sorted = dated >= 2
-        ? [...kids].sort(compareByAge)
+        ? [...kids].sort(byThuTu)
         : [...kids].sort((a, b) => (a.thu_tu || 999) - (b.thu_tu || 999) || a.id.localeCompare(b.id));
       sorted.forEach((m, i) => newThuTu.set(m.id, i + 1));
       continue;
@@ -1021,19 +1020,7 @@ export function reassignThuTuByAge(members: Member[]): Member[] {
       const current = [...group].sort(
         (a, b) => (a.thu_tu || 999) - (b.thu_tu || 999) || a.id.localeCompare(b.id),
       );
-      const knownCount = current.filter((m) => birthYearOf(m) !== null).length;
-      // Stable sort within the mother: known years ascending, unknown last.
-      const sorted =
-        knownCount >= 2
-          ? [...current].sort((a, b) => {
-              const ya = birthYearOf(a);
-              const yb = birthYearOf(b);
-              if (ya !== null && yb !== null) return ya - yb;
-              if (ya !== null) return -1;
-              if (yb !== null) return 1;
-              return 0;
-            })
-          : current;
+      const sorted = current;
       for (const m of sorted) newThuTu.set(m.id, next++);
     }
   }
