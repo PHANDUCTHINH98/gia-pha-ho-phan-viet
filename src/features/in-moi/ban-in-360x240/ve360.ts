@@ -32,7 +32,8 @@ function chuDoc(ctx: PdfCtx, text: string, cx: number, yDuoi: number, coChu: num
   });
 }
 
-function veO(ctx: PdfCtx, o: O360, coChu: number) {
+function veO(ctx: PdfCtx, o: O360) {
+  const coChu = o.coChuMm; // cỡ riêng của ô (tên dài 2 cột vẫn giữ cỡ chính)
   const m = o.member;
   ctx.fillStyle = '#fffdf4';
   ctx.fillRect(o.x, o.y, o.w, o.h);
@@ -43,10 +44,17 @@ function veO(ctx: PdfCtx, o: O360, coChu: number) {
   ctx.stroke();
   const mau = m.vai_tro === 'vo_dau' ? MAU_VO : m.vai_tro === 'xuat_dinh' ? MAU_CON_TRAI : MAU_CON_GAI;
   const nam = (m.nam_sinh || '').trim();
-  const ten = m.ho_ten.normalize('NFC').toUpperCase();
-  const caoTen = [...ten].length * coChu * 0.92;
-  // Tên neo đáy ô (đọc dưới lên); năm sinh ghi ngang nhỏ ở đỉnh ô nếu có.
-  chuDoc(ctx, ten, o.x + o.w / 2, o.y + o.h - 4, coChu, mau);
+  const caoTen = Math.max(...o.cotTen.map((c) => [...c].length)) * coChu * 0.92;
+  // Tên neo đáy ô (đọc dưới lên); tên dài 2 cột đứng hai bên tâm ô, cột đầu
+  // bên trái. Năm sinh ghi ngang nhỏ ở đỉnh ô nếu còn chỗ.
+  const cx = o.x + o.w / 2;
+  if (o.cotTen.length === 1) {
+    chuDoc(ctx, o.cotTen[0], cx, o.y + o.h - 4, coChu, mau);
+  } else {
+    const lech = Math.min(o.w / 4, coChu * 0.75);
+    chuDoc(ctx, o.cotTen[0], cx - lech, o.y + o.h - 4, coChu, mau);
+    chuDoc(ctx, o.cotTen[1], cx + lech, o.y + o.h - 4, coChu, mau);
+  }
   if (nam && o.y + o.h - 4 - caoTen > o.y + coChu * 1.1) {
     ctx.fillStyle = '#5d4037';
     ctx.font = `600 ${Math.max(2.8, coChu * 0.72)}px ${FONT}`;
@@ -88,7 +96,7 @@ export function ve360(ctx: PdfCtx, xep: Xep360, khung: AnhJpeg | null, info: Tho
     }
   }
 
-  for (const o of xep.o) veO(ctx, o, xep.coChuMm);
+  for (const o of xep.o) veO(ctx, o);
 
   // Chú thích dưới trái vùng cây.
   const ngay = info.ngay ?? new Date();

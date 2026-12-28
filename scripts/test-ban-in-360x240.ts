@@ -4,7 +4,7 @@
 // khổ thật 3600×2400mm.
 import { readFileSync } from 'node:fs';
 import type { Member } from '../src/types/genealogy';
-import { KHO_360, SAN_CHU_HOA_MM, xep360 } from '../src/features/in-moi/ban-in-360x240/xep360';
+import { KHO_360, SAN_CHU_HOA_MM, chiaCotTen, xep360 } from '../src/features/in-moi/ban-in-360x240/xep360';
 import { ve360 } from '../src/features/in-moi/ban-in-360x240/ve360';
 import { PdfCtx, docTtf, ghiPdf } from '../src/features/in-moi/ban-in-vr6/pdfVector';
 
@@ -64,6 +64,13 @@ function cayTongHop(): Member[] {
 }
 
 const ms = cayTongHop();
+// Dữ liệu thật có tên dài 23 ký tự ở đời đông nhất: trước đây tên này kéo
+// chữ hoa toàn tờ xuống 3,0mm < sàn và khóa nút tải. Đặt vài tên >=23 ký tự
+// vào đời 9 (270 người) để kiểm tên dài chia 2 cột, chữ chính vẫn >= sàn.
+const TEN_DAI = ['PHAN VIẾT TRƯƠNG THỊNH AN', 'NGUYỄN THỊ PHƯƠNG THẢO LINH', 'PHAN ĐỨC HOÀNG MINH TUẤN'];
+const doi9 = ms.filter((m) => m.doi === 9);
+TEN_DAI.forEach((ten, i) => { doi9[i * 37].ho_ten = ten; });
+check('có tên >=23 ký tự ở đời đông nhất', TEN_DAI.every((s) => [...s].length >= 23));
 check('cây tổng hợp 943 người', ms.length === 943, String(ms.length));
 const xep = xep360(ms);
 console.log(`  943 người/12 đời → vua=${xep.vua}, chữ hoa ${xep.chuHoaMm.toFixed(2)}mm, ${xep.o.length} ô, ${xep.duong.length} đường`);
@@ -72,6 +79,18 @@ check('khổ đúng 3600×2400mm', xep.kho.w === 3600 && xep.kho.h === 2400 && K
 check('đủ 943 ô, không trùng', xep.o.length === 943 && new Set(xep.o.map((o) => o.member.id)).size === 943);
 check('12 đời', xep.soDoi === 12);
 check('chữ hoa >= sàn 3,4mm', xep.chuHoaMm >= SAN_CHU_HOA_MM, xep.chuHoaMm.toFixed(2));
+check('tên dài nhất >=23 ký tự vẫn vừa', xep.tenDaiNhat >= 23 && xep.vua, `tenDaiNhat=${xep.tenDaiNhat}`);
+check('tên dài chia 2 cột', xep.tenHaiCot >= TEN_DAI.length, String(xep.tenHaiCot));
+check('mọi ô chữ hoa >= sàn (kể cả tên dài)',
+  xep.o.every((o) => o.coChuMm * 0.7 >= SAN_CHU_HOA_MM),
+  `nhỏ nhất ${(xep.coChuNhoNhatMm * 0.7).toFixed(2)}mm`);
+check('cột tên nào cũng lọt chiều cao ô',
+  xep.o.every((o) => o.cotTen.every((c) => [...c].length * o.coChuMm * 0.92 + 16 <= o.h + 0.01)));
+const oTenDai = xep.o.filter((o) => TEN_DAI.includes(o.member.ho_ten));
+check('ô tên dài đủ 2 cột, giữ cỡ chữ chính',
+  oTenDai.length === TEN_DAI.length && oTenDai.every((o) => o.cotTen.length === 2 && o.coChuMm === xep.coChuMm));
+check('ghép 2 cột lại đúng tên gốc',
+  oTenDai.every((o) => o.cotTen.join(' ') === o.member.ho_ten));
 for (let d = 1; d <= 12; d++) check(`đời ${d} đủ ${DEM[d - 1]} người`, xep.demTheoDoi[d] === DEM[d - 1]);
 check('mọi ô nằm trong tờ', xep.o.every((o) => o.x >= 0 && o.y >= 0 && o.x + o.w <= 3600 && o.y + o.h <= 2400));
 
@@ -111,6 +130,14 @@ const pdfText = new TextDecoder('latin1').decode(pdf);
 check('PDF hợp lệ', pdfText.startsWith('%PDF'));
 check('MediaBox 3600×2400mm', pdfText.includes('/MediaBox [0 0 10204.724 6803.15]'),
   pdfText.match(/\/MediaBox \[[^\]]+\]/)?.[0] ?? 'không thấy MediaBox');
+
+// Tên cực dài: chỉ thu nhỏ riêng tên đó, chữ chính toàn tờ không đổi.
+const cucDai = chiaCotTen('PHAN VIẾT ' + 'TRƯƠNG '.repeat(8) + 'THỊNH', xep.coChuMm, xep.o[0].h);
+check('tên cực dài chia 2 cột và thu nhỏ riêng', cucDai.cotTen.length === 2 && cucDai.coChuMm < xep.coChuMm);
+const msCucDai = ms.map((m, i) => (i === 500 ? { ...m, ho_ten: 'PHAN VIẾT ' + 'TRƯƠNG '.repeat(8) + 'THỊNH' } : m));
+const xepCucDai = xep360(msCucDai);
+check('tên cực dài không khóa bản in, chữ chính vẫn >= sàn',
+  xepCucDai.vua && xepCucDai.chuHoaMm >= SAN_CHU_HOA_MM && xepCucDai.coChuMm === xep.coChuMm);
 
 // Họ quá đông thì báo không vừa thay vì vẽ tràn.
 const quaDong = [...ms, ...ms.slice(0, 400).map((m, i) => ({ ...m, id: `x${i}`, doi: 9 }))];
