@@ -31,7 +31,7 @@ import { BanIn360x240 } from './ban-in-360x240/BanIn360x240';
 type BanCat = 'hard' | 'poster';
 const BAN_CAT: { id: BanCat; ten: string; tenFile: string }[] = [
   { id: 'hard', ten: 'Bản in gia phả (hàng ngang)', tenFile: 'ban-in-gia-pha-360x240' },
-  { id: 'poster', ten: 'Phả đồ trực quan (theo cành)', tenFile: 'pha-do-truc-quan-360x240' },
+
 ];
 
 interface Props {
@@ -119,7 +119,7 @@ export function CacKieuInMoi({ members, settings, scope, calligraphyLeft, callig
         <BookOpen className="w-4 h-4 text-red-800" /> 5. Kiểu in mới (lựa chọn thêm)
       </h3>
       <p className="text-sm text-stone-600 mb-3">
-        Các kiểu in thêm, đứng riêng. Hai lựa chọn in 360×240 ở mục 1 giữ nguyên như cũ.
+        Các kiểu in thêm, đứng riêng. Bản in 360×240 ở mục 1 giữ nguyên như cũ.
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-stone-200 bg-white p-3 flex flex-col">

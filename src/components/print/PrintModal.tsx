@@ -58,12 +58,6 @@ const PRINT_CHOICES: { id: PrintChoice; title: string; desc: string; fileName: s
     desc: 'Hàng ngang mỗi đời một hàng, line đỏ/xanh không chồng — in cứng treo nhà thờ họ, khổ 360×240',
     fileName: 'ban-in-gia-pha-360x240.jpg',
   },
-  {
-    id: 'poster',
-    title: 'Xuất phả đồ trực quan',
-    desc: 'Xếp theo cành, cha nằm giữa trên các con — xem trực quan, khổ 360×240',
-    fileName: 'pha-do-truc-quan-360x240.jpg',
-  },
 ];
 
 function formatEditionDate(iso: string): string {
@@ -352,7 +346,7 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
             </h3>
             <p className="text-sm text-stone-600 mb-3">
               Ảnh khổ 360×240 đủ đời, nền rồng + chiếu thư, chồng đỏ, vợ đen,
-              con gái xanh. Chọn một trong hai bản dưới đây để mang ra tiệm in khổ lớn.
+              con gái xanh. Bản dưới đây để mang ra tiệm in khổ lớn.
             </p>
             {onMobile && (
               <div
@@ -362,7 +356,7 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
                 <b>Lưu ý khi xuất trên điện thoại:</b> {MOBILE_EXPORT_WARNING}
               </div>
             )}
-            <div className="grid grid-cols-2 gap-2 mb-3">
+            <div className="grid grid-cols-1 gap-2 mb-3">
               {PRINT_CHOICES.map((opt) => (
                 <button
                   key={opt.id}
@@ -437,7 +431,7 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
             >
               <span className="flex items-center gap-2 font-bold text-stone-800">
                 <EyeOff className="w-4 h-4 text-red-800" />
-                Danh sách ẩn trên phả đồ và file in ({hiddenRows.length} người)
+                Danh sách ẩn trên cây gia phả và file in ({hiddenRows.length} người)
               </span>
               <ChevronDown className={`w-5 h-5 shrink-0 text-stone-600 transition ${hiddenListOpen ? 'rotate-180' : ''}`} />
             </button>
@@ -445,11 +439,11 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
               <div className="mt-2">
                 <p className="text-sm text-stone-600 mb-2">
                   Nhóm vợ/con gái đã lấy chồng nơi khác hoặc bỏ nhà, bỏ chồng đi; không hiện
-                  trên phả đồ online và file in, chỉ còn trong chi tiết quan hệ của chồng,
+                  trên cây gia phả online và file in, chỉ còn trong chi tiết quan hệ của chồng,
                   con, cháu. Bấm tên để mở hồ sơ và tích lại nếu cần.
                 </p>
                 {hiddenRows.length === 0 ? (
-                  <div className="text-sm text-stone-500">Chưa có ai ẩn trên phả đồ và file in.</div>
+                  <div className="text-sm text-stone-500">Chưa có ai ẩn trên cây gia phả và file in.</div>
                 ) : (
                   <ul className="space-y-2">
                     {hiddenRows.map(({ member, relation, birthYear, deathYear, deathAnniversary }) => (
