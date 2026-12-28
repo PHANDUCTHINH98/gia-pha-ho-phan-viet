@@ -16,6 +16,7 @@ const mjsTests = [
   'scripts/test-thu-tu-hook.mjs',
 ];
 const tsTests = [
+  'scripts/test-bo-tranh-theo-chi.ts',
   'scripts/test-diff-compare.ts',
   'scripts/test-xac-nhan-016.ts',
   'scripts/test-xac-nhan-gio.ts',
