@@ -26,6 +26,7 @@ import { KHO_GIAY_MM, TI_LE_IN, keHoachChiaTo, taoPdfChiaTo, type KhoGiay, type 
 import { KHO_VE_THU, canvasCoNet, giaiPhongCanvas } from './veAnToan';
 import { BanInVr6 } from './ban-in-vr6/BanInVr6';
 import { BoTranhTheoChi } from './bo-tranh-theo-chi/BoTranhTheoChi';
+import { BanIn360x240 } from './ban-in-360x240/BanIn360x240';
 
 type BanCat = 'hard' | 'poster';
 const BAN_CAT: { id: BanCat; ten: string; tenFile: string }[] = [
@@ -201,6 +202,7 @@ export function CacKieuInMoi({ members, settings, scope, calligraphyLeft, callig
         </div>
         <BanInVr6 members={members} settings={settings} scope={scope} calligraphyLeft={calligraphyLeft} calligraphyRight={calligraphyRight} />
         <BoTranhTheoChi members={members} settings={settings} calligraphyLeft={calligraphyLeft} calligraphyRight={calligraphyRight} />
+        <BanIn360x240 members={members} settings={settings} calligraphyLeft={calligraphyLeft} calligraphyRight={calligraphyRight} />
       </div>
     </section>
   );
