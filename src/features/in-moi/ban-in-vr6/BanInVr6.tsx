@@ -1,7 +1,7 @@
 // Thẻ "Bản in Vr6" trong mục 5 Kiểu in mới của hộp In ấn. Hai nút:
-//  - Tải PDF in (vector, đúng khổ 120×240): file mang ra tiệm in.
+//  - Tải PDF in (vector, đúng khổ 360×240): file mang ra tiệm in.
 //  - Tải ảnh xem trước (JPEG 4800px): gửi Zalo cho họ hàng xem.
-// Hai kiểu in 120×240 cũ ở mục 1 không đổi.
+// Hai kiểu in 360×240 cũ ở mục 1 không đổi.
 import { useState } from 'react';
 import { Download, Image as ImageIcon } from 'lucide-react';
 import type { AppSettings, Member } from '../../../types/genealogy';
@@ -104,9 +104,9 @@ export function BanInVr6({ members, settings, scope, calligraphyLeft, calligraph
       const khung = await taiKhung();
       const ctx = new PdfCtx(POSTER_MM.w, POSTER_MM.h, fonts, VR6.uiFamily);
       veBanInVr6(ctx, layout, m, khung ? await khungJpeg(khung.img) : null, text);
-      const pdf = await ghiPdf(ctx, undefined, 'Gia pha 120x240');
+      const pdf = await ghiPdf(ctx, undefined, 'Gia pha 360x240');
       const blob = new Blob([pdf as BlobPart], { type: 'application/pdf' });
-      const ten = 'ban-in-120x240-moi.pdf';
+      const ten = 'ban-in-360x240-moi.pdf';
       downloadBlob(blob, ten);
       setMsg(
         `Đã tải ${ten} (${mb(blob.size)}). Chữ, ô và line là nét vector nên phóng to vẫn sắc.` +
@@ -131,7 +131,7 @@ export function BanInVr6({ members, settings, scope, calligraphyLeft, calligraph
       await document.fonts.load(`${spec.weight} 40px "${spec.family}"`);
       await document.fonts.load(`600 40px "${VR6.uiFamily}"`);
       const khung = await taiKhung();
-      const PX = 2; // 4800×2400: vừa giới hạn canvas của iPhone
+      const PX = 2; // 7200×4800: vừa giới hạn canvas của iPhone
       canvas = document.createElement('canvas');
       canvas.width = POSTER_MM.w * PX;
       canvas.height = POSTER_MM.h * PX;
@@ -140,7 +140,7 @@ export function BanInVr6({ members, settings, scope, calligraphyLeft, calligraph
       veBanInVr6(ctx, layout, m, khung?.img ?? null, text);
       const blob = await new Promise<Blob | null>((r) => canvas!.toBlob(r, 'image/jpeg', 0.9));
       if (!blob || blob.size === 0) throw new Error('Trình duyệt không tạo được ảnh, hãy thử lại.');
-      const ten = 'ban-in-120x240-moi-xem-truoc.jpg';
+      const ten = 'ban-in-360x240-moi-xem-truoc.jpg';
       downloadBlob(blob, ten);
       setMsg(`Đã tải ${ten} (${mb(blob.size)}) để gửi xem trước. Mang ra tiệm in thì dùng file PDF.`);
     } catch (err: unknown) {
@@ -153,7 +153,7 @@ export function BanInVr6({ members, settings, scope, calligraphyLeft, calligraph
 
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-3 flex flex-col sm:col-span-2">
-      <div className="font-bold text-sm text-stone-800">Bản in 120×240 mới (file PDF nét)</div>
+      <div className="font-bold text-sm text-stone-800">Bản in 360×240 mới (file PDF nét)</div>
       <p className="text-xs text-stone-600 mt-1">
         Cùng cách xếp hàng ngang như Bản in gia phả, nhưng chữ to hơn khi còn chỗ, nhãn đời tròn to, line dày hơn và có ô
         chú thích (ngày in dương và âm, người lập, số người theo màu chữ). File PDF giữ chữ và line nét ở mọi cỡ, mang
@@ -176,7 +176,7 @@ export function BanInVr6({ members, settings, scope, calligraphyLeft, calligraph
           disabled={busy}
           className="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 disabled:opacity-50 text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
         >
-          <Download className="w-4 h-4" /> Tải PDF in 120×240
+          <Download className="w-4 h-4" /> Tải PDF in 360×240
         </button>
         <button
           type="button"

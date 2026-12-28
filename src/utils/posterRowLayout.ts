@@ -1,5 +1,5 @@
 // Lệnh CL 012 — "Xuất bản in gia phả" hàng ngang treo nhà thờ họ, khổ
-// 120×240 (mm). Hàm thuần: mỗi đời một hàng, thứ tự duyệt cây theo thu_tu,
+// 360×240 (mm). Hàm thuần: mỗi đời một hàng, thứ tự duyệt cây theo thu_tu,
 // vị trí nhóm con gần dưới cha nhất (PAVA có ràng buộc), line mỗi nhà một
 // tầng ngang riêng trong khe đời, màu đỏ/xanh xen kẽ. Dùng lại đo font thật,
 // vùng cấm và nội dung ô của lệnh 011 (posterLayout/posterFonts).

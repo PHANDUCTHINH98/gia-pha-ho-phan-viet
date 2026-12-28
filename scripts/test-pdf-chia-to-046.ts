@@ -1,4 +1,4 @@
-// Lệnh 046: PDF chia tờ A4/A3 để in thử bản 120×240.
+// Lệnh 046: PDF chia tờ A4/A3 để in thử bản 360×240.
 import { readFileSync } from 'node:fs';
 import {
   DAN_CHONG_MM,
@@ -28,7 +28,7 @@ for (const kho of ['A4', 'A3'] as const) {
     const phaiCuoi = Math.max(...k.to.map((t) => t.x + t.w));
     const duoiCuoi = Math.max(...k.to.map((t) => t.y + t.h));
     check(`${ten}: phủ kín bề ngang 2400mm`, gan(phaiCuoi, POSTER_W_MM) && k.to.every((t) => t.x >= 0));
-    check(`${ten}: phủ kín bề cao 1200mm`, gan(duoiCuoi, POSTER_H_MM) && k.to.every((t) => t.y >= 0));
+    check(`${ten}: phủ kín bề cao 2400mm`, gan(duoiCuoi, POSTER_H_MM) && k.to.every((t) => t.y >= 0));
     const vungW = k.toW - 2 * LE_MAY_IN_MM;
     const vungH = k.toH - 2 * LE_MAY_IN_MM;
     check(`${ten}: ảnh mỗi tờ nằm trong lề máy in`, k.to.every((t) => t.w * tiLe <= vungW + 1e-6 && t.h * tiLe <= vungH + 1e-6));
@@ -77,7 +77,7 @@ check('trang A4 ngang 841,89×595,28pt', text.includes('/MediaBox [0 0 841.89 59
 const kieuMoi = readFileSync('src/features/in-moi/CacKieuInMoi.tsx', 'utf8');
 check('PDF in thử nằm trong module Kiểu in mới', kieuMoi.includes('Tải PDF in thử') && kieuMoi.includes('taoPdfChiaTo(canvas, keHoach'));
 check('PDF chọn được 1 trong 2 bản in cũ, chỉ gọi hàm vẽ có sẵn', kieuMoi.includes('renderHardPrintCanvas : renderPosterCanvas') && kieuMoi.includes("{ id: 'hard'") && kieuMoi.includes("{ id: 'poster'"));
-check('PDF tự thử khổ nhỏ dần, khổ cuối vừa giới hạn iPhone', KHO_VE_THU[0] === 9600 && KHO_VE_THU[KHO_VE_THU.length - 1] * (KHO_VE_THU[KHO_VE_THU.length - 1] / 2) <= SAFARI_MAX_CANVAS_AREA && kieuMoi.includes('canvasCoNet(canvas)'));
+check('PDF tự thử khổ nhỏ dần, khổ cuối vừa giới hạn iPhone', KHO_VE_THU[0] === 14400 && KHO_VE_THU[KHO_VE_THU.length - 1] * (KHO_VE_THU[KHO_VE_THU.length - 1] * 2 / 3) <= SAFARI_MAX_CANVAS_AREA && kieuMoi.includes('canvasCoNet(canvas)'));
 check('PDF kiểm số liệu R8 trước khi in', /taiPdf[\s\S]*checkStatsConsistency/.test(kieuMoi));
 const pkg = readFileSync('package.json', 'utf8');
 check('không thêm gói npm (jspdf)', !pkg.includes('jspdf'));

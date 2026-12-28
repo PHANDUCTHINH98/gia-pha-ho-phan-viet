@@ -1,4 +1,4 @@
-// Lệnh 046 — PDF chia tờ A4/A3 để in thử bản 120×240 ở nhà, soát chữ trước
+// Lệnh 046 — PDF chia tờ A4/A3 để in thử bản 360×240 ở nhà, soát chữ trước
 // khi ra tiệm in khổ lớn. Mỗi tờ có lề máy in, phần dán chồng 10mm và nhãn
 // "Hàng r, cột c". Ý tưởng học từ giapha-os (homielab, MIT); mã viết lại.
 //
@@ -6,8 +6,8 @@
 // và ghi PDF không phụ thuộc trình duyệt để test chạy thẳng bằng Node.
 
 /** Khổ bản in thật (mm): 240 × 120 cm. */
-export const POSTER_W_MM = 2400;
-export const POSTER_H_MM = 1200;
+export const POSTER_W_MM = 3600;
+export const POSTER_H_MM = 2400;
 /** Dán chồng giữa hai tờ cạnh nhau. */
 export const DAN_CHONG_MM = 10;
 /** Lề máy in mỗi phía (đa số máy in gia đình không in sát mép). */
@@ -19,7 +19,7 @@ export const KHO_GIAY_MM: Record<KhoGiay, { w: number; h: number }> = {
   A4: { w: 297, h: 210 },
   A3: { w: 420, h: 297 },
 };
-/** Tỉ lệ in so với bản thật: 1 = đúng 120×240, 0,5 = 60×120, 0,25 = 30×60. */
+/** Tỉ lệ in so với bản thật: 1 = đúng 360×240, 0,5 = 180×120, 0,25 = 90×60. */
 export const TI_LE_IN = [0.25, 0.5, 1] as const;
 export type TiLeIn = (typeof TI_LE_IN)[number];
 
@@ -165,7 +165,7 @@ export function ghiPdf(trang: TrangPdf[]): Uint8Array {
 }
 
 /**
- * Cắt ảnh bản in 120×240 (canvas đã vẽ) thành các tờ và ghi PDF. Mỗi tờ:
+ * Cắt ảnh bản in 360×240 (canvas đã vẽ) thành các tờ và ghi PDF. Mỗi tờ:
  * nền trắng, ảnh nằm trong lề máy in, nét đứt ở mép dán chồng, nhãn hàng/cột.
  * Chạy trong trình duyệt.
  */

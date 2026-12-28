@@ -51,7 +51,7 @@ check('bản in hàng ngang cũ giữ phương án cũ', goc.textScale === undef
 const o = chonTuyChonVr6(members);
 const l = layoutRowPoster(members, o);
 const l0 = layoutRowPoster(members, goc);
-check('Vr6 vừa khổ 120×240', l.fits);
+check('Vr6 vừa khổ 360×240', l.fits);
 check('Vr6 chữ nhỏ nhất ≥ bản cũ', l.minMainCap >= l0.minMainCap - 1e-9, `${l.minMainCap} < ${l0.minMainCap}`);
 let chong = false;
 for (let i = 0; i < l.boxes.length; i++) for (let j = i + 1; j < l.boxes.length; j++) if (cat(l.boxes[i], l.boxes[j])) chong = true;
@@ -117,14 +117,14 @@ for (const b of xv.layout.boxes) for (const p of b.persons) if (xv.oNgang.has(p.
 const semi = docTtf(new Uint8Array(readFileSync('public/fonts/BarlowSemiCondensed-SemiBold.ttf')), 'BarlowSemiCondensed-SemiBold');
 const cond = docTtf(new Uint8Array(readFileSync('public/fonts/BarlowCondensed-SemiBold.ttf')), 'BarlowCondensed-SemiBold');
 for (const ch of 'NGUYỄN THỊ ĐỜI Ữ Ặ ơ ư') if (ch !== ' ') check(`font có chữ ${ch}`, (semi.cmap.get(ch.codePointAt(0)!) ?? 0) > 0);
-const ctx = new PdfCtx(2400, 1200, { 'Barlow Condensed': cond, 'Barlow Semi Condensed': semi }, 'Barlow Semi Condensed');
+const ctx = new PdfCtx(3600, 2400, { 'Barlow Condensed': cond, 'Barlow Semi Condensed': semi }, 'Barlow Semi Condensed');
 veBanInVr6(ctx, l, members, null, { khungCoSanChu: true, ngay: new Date(2026, 11, 25) });
 const pdf = await ghiPdf(ctx, async (b) => b);
 const s = new TextDecoder('latin1').decode(pdf);
 check('PDF mở đầu %PDF', s.startsWith('%PDF-1.7'));
 check('PDF kết thúc %%EOF', s.trimEnd().endsWith('%%EOF'));
 check('PDF nhúng font', s.includes('/FontFile2') && s.includes('/Identity-H') && s.includes('/ToUnicode'));
-check('PDF khổ 2400×1200mm', s.includes('/MediaBox [0 0 6803.15 3401.575]'));
+check('PDF khổ 3600×2400mm', s.includes('/MediaBox [0 0 10204.724 6803.15]'));
 check('PDF có chữ vector', (s.match(/ Tj ET/g) ?? []).length > members.length);
 const xref = Number(/startxref\n(\d+)/.exec(s)?.[1]);
 const rows = s.slice(xref).split('\n').slice(3).filter((r) => / 00000 n $/.test(r));

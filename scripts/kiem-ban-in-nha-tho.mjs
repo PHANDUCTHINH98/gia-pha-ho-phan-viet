@@ -47,7 +47,7 @@ const members = loadMembers(inputPath);
 console.log(`Dữ liệu kiểm: ${inputPath} — ${members.length} người, đời ${Math.min(...members.map((m) => m.doi))}–${Math.max(...members.map((m) => m.doi))}`);
 
 const m = R.measureRowPoster(members);
-console.log('Bảng bước 5 (khổ khoá 120×240, vùng cây 216,0×88,6cm):');
+console.log('Bảng bước 5 (khổ khoá 360×240, vùng cây 324,0×132,9cm):');
 for (const r of m.rows)
   console.log(`  ${r.key}: ngang ${r.needWcm.toFixed(1)}/${r.haveWcm.toFixed(1)}cm, cao ${r.needHcm.toFixed(1)}/${r.haveHcm.toFixed(1)}cm, ô chuẩn ${r.stdBoxW5}mm, chữ cap tên/phụ ${r.minMainCap.toFixed(2)}/${r.minSubCap.toFixed(2)}mm, cắt ${r.crossings} — ${r.fits ? 'VỪA' : 'KHÔNG VỪA'}`);
 if (!m.chosen) { console.log('KHÔNG DÒNG NÀO VỪA — dừng theo lệnh 012'); process.exit(1); }

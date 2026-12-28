@@ -1,4 +1,4 @@
-// Lệnh 060 — vẽ một tờ của Bộ tranh theo chi bằng kiểu "Bản in 120×240 mới"
+// Lệnh 060 — vẽ một tờ của Bộ tranh theo chi bằng kiểu "Bản in 360×240 mới"
 // (module ban-in-vr6): chỉ GỌI hàm xếp chỗ/vẽ của Vr6, không sửa module đó.
 // Thêm một ô nhỏ ghi phạm vi tờ (tờ tổng / chi nào) ở chỗ trống.
 // File không phụ thuộc trình duyệt để test chạy thẳng bằng Node.

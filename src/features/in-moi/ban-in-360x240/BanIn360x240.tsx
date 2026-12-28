@@ -1,5 +1,5 @@
 // Thẻ "Bản in 360×240 một tờ toàn họ" trong mục Kiểu in mới.
-// Họ đông không vừa 120×240 thì in một tờ lớn 360×240cm treo nhà thờ họ:
+// Họ đông không vừa 360×240 thì in một tờ lớn 360×240cm treo nhà thờ họ:
 // hàng ngang theo đời, tên dọc đọc từ dưới lên, mỗi đường nối một màu.
 // Tái dùng PdfCtx/docTtf/ghiPdf của ban-in-vr6; các thẻ in cũ không đổi.
 import { useMemo, useState } from 'react';
@@ -17,7 +17,7 @@ interface Props {
   calligraphyRight?: string;
 }
 
-// Dùng chung tên người lập / thu thập với thẻ Bản in 120×240 mới.
+// Dùng chung tên người lập / thu thập với thẻ Bản in 360×240 mới.
 const KEY_LAP = 'gia_pha_vr6_nguoi_lap';
 const KEY_THU = 'gia_pha_vr6_nguoi_thu_thap';
 const KHUNG = ['/images/print-frame-hd.jpg', '/images/print-frame.webp'];

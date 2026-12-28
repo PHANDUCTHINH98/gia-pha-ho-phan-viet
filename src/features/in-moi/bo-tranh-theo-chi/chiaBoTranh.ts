@@ -1,5 +1,5 @@
 // Lệnh 060 — "Bộ tranh theo chi" cho họ đông người (27/12/2026). Họ quá đông để vừa một tờ
-// 120×240 (đời đông nhất quá ~130 người): in một tờ tổng từ Đời 1 tới đời lớn
+// 360×240 (đời đông nhất quá ~130 người): in một tờ tổng từ Đời 1 tới đời lớn
 // nhất còn vừa, cộng mỗi chi một tờ có đường lên tổ. Chi quá to thì tự chia
 // xuống chi con; chi anh em nhỏ liền nhau được gộp chung một tờ nếu vừa.
 //
@@ -19,7 +19,7 @@ export const SAN_TEN = 3.4 / 0.74;
 export const SAN_PHU = 2.8 / 0.74;
 
 /**
- * Bản in hàng ngang có phương án vừa khổ 120×240 hay không, chỉ với 2 lượt
+ * Bản in hàng ngang có phương án vừa khổ 360×240 hay không, chỉ với 2 lượt
  * xếp (measureRowPoster cần tới ~30 lượt, chậm trên điện thoại): Barlow
  * Condensed ở sàn chữ vừa, hoặc Barlow Condensed gom cột vừa.
  */

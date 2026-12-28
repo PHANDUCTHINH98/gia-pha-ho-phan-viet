@@ -1,6 +1,6 @@
 // Lệnh 046 — vẽ an toàn cho PDF in thử (module Kiểu in mới).
 // Safari trên iPhone/iPad chỉ cho một canvas tối đa khoảng 16,7 triệu điểm
-// ảnh: 9600×4800 và 7200×3600 vượt mức, canvas có thể ra trắng mà không báo
+// ảnh: 14400×9600 và 7200×4800 vượt mức, canvas có thể ra trắng mà không báo
 // lỗi. PDF in thử tự thử khổ nhỏ dần và kiểm ảnh có nét. Chỉ dùng trong
 // module này; nút tải ảnh JPEG của 2 bản in cũ không đổi.
 // File không phụ thuộc gói nào để test chạy thẳng bằng Node.
@@ -8,7 +8,7 @@
 /** Diện tích canvas lớn nhất Safari iOS cho phép (4096 × 4096). */
 export const SAFARI_MAX_CANVAS_AREA = 16_777_216;
 /** Khổ ngang thử lần lượt: đầy đủ, rồi nhỏ dần; 5600×2800 vừa giới hạn Safari. */
-export const KHO_VE_THU = [9600, 7200, 5600] as const;
+export const KHO_VE_THU = [14400, 9600, 7200, 4800] as const;
 
 /** Canvas đã có nét vẽ thật chưa (nền in tô kín, nên điểm nào cũng phải đục). */
 export function canvasCoNet(canvas: HTMLCanvasElement): boolean {

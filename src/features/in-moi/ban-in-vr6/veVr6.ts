@@ -3,7 +3,7 @@
 // huy hiệu đời, ô chú thích. Hàm vẽ dùng chung cho canvas trình duyệt và
 // máy ghi PDF vector (pdfVector.ts), không gọi API riêng của canvas.
 import type { Member } from '../../../types/genealogy';
-import { POSTER_MM, PAD_MM, textWidthMm } from '../../../utils/posterLayout';
+import { POSTER_MM, POSTER_FRAME, PAD_MM, textWidthMm } from '../../../utils/posterLayout';
 import { ROW_GAPS, type RowLayout } from '../../../utils/posterRowLayout';
 import { POSTER_FONTS } from '../../../utils/posterFonts';
 import { drawGenLabel, drawPosterTitle, type PosterTextSettings } from '../../../utils/posterDraw';
@@ -28,7 +28,7 @@ export function veBanInVr6(
   const khung = !!text.khungCoSanChu;
   ctx.fillStyle = '#f7ead0';
   ctx.fillRect(0, 0, POSTER_MM.w, POSTER_MM.h);
-  if (frameImg) ctx.drawImage(frameImg, 0, 0, POSTER_MM.w, POSTER_MM.h);
+  if (frameImg) ctx.drawImage(frameImg, POSTER_FRAME.x, POSTER_FRAME.y, POSTER_FRAME.w, POSTER_FRAME.h);
   drawPosterTitle(ctx, members, text);
   const mmFont = (weight: number, mm: number, family = fontSpec.family) => {
     ctx.font = `${weight} ${mm}px "${family}", "Be Vietnam Pro", sans-serif`;
@@ -171,7 +171,7 @@ export function veBanInVr6(
   ctx.textAlign = 'center';
   const d = text.ngay ?? new Date();
   ctx.fillText(
-    `Khổ 120×240 cm • ${members.length} người • In ngày ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`,
+    `Khổ 360×240 cm • ${members.length} người • In ngày ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`,
     POSTER_MM.w / 2,
     POSTER_MM.h - 38,
   );

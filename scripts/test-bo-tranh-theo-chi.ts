@@ -72,7 +72,7 @@ check('họ nhỏ: doiTong = đời lớn nhất', boNho.doiTong === boNho.maxDo
 let dong = mau.slice();
 const gocNhan = membersForPrint(mau).filter((m) => m.vai_tro === 'xuat_dinh' && (m.doi === 3 || m.doi === 4)
   && mau.some((c) => c.id_bo === m.id));
-for (let i = 0; membersForPrint(dong).length < 900 && i < 400; i++) {
+for (let i = 0; membersForPrint(dong).length < 2200 && i < 900; i++) {
   const g = gocNhan[i % gocNhan.length];
   dong = dong.concat(nhanBanNhanh(dong, g.id, `x${i}`));
 }

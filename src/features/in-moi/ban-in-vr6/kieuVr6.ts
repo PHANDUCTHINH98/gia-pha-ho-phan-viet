@@ -1,4 +1,4 @@
-// Kiểu in mới "Bản in Vr6" — học bố cục bản in mẫu 120×240 anh Hán gửi
+// Kiểu in mới "Bản in Vr6" — học bố cục bản in mẫu 360×240 anh Hán gửi
 // 25/12/2026 (chỉ học nguyên tắc, không lấy ảnh/khung/watermark của bên kia).
 // Module riêng, chỉ GỌI hàm xếp chỗ của bản in hàng ngang; không sửa
 // posterRowLayout/posterRowDraw/printExport (2 kiểu in cũ giữ nguyên).
