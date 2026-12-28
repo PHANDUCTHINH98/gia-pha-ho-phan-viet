@@ -37,7 +37,7 @@ check('toBlob quality 0,98', gotQuality === 0.98);
 check('tên file .jpg', gotName.endsWith('.jpg'));
 
 const modal = readFileSync('src/components/print/PrintModal.tsx', 'utf8');
-check('2 file in .jpg', modal.includes('ban-in-gia-pha-360x240.jpg') && modal.includes('pha-do-truc-quan-360x240.jpg'));
+check('1 file in .jpg, không còn phả đồ', modal.includes('ban-in-gia-pha-360x240.jpg') && !modal.includes('pha-do-truc-quan-360x240.jpg') && !modal.includes('Xuất phả đồ trực quan'));
 check('không còn file in .png', !modal.includes('360x240.png') && !modal.includes('ban-cuoi-${ymd}.png'));
 check('nhãn JPEG nét cao ~10MB', modal.includes('Xuất ảnh JPEG') && modal.includes('Tải ảnh JPEG') && modal.includes('~10MB'));
 check('điện thoại không bị chặn tải', !modal.includes('Điện thoại chỉ xem trước được') && !modal.includes('window.innerWidth < 768'));
