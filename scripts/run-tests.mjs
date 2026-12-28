@@ -18,6 +18,7 @@ const mjsTests = [
 const tsTests = [
   'scripts/test-bo-tranh-theo-chi.ts',
   'scripts/test-ban-in-360x240.ts',
+  'scripts/test-khong-hien-mau.ts',
   'scripts/test-diff-compare.ts',
   'scripts/test-xac-nhan-016.ts',
   'scripts/test-xac-nhan-gio.ts',
