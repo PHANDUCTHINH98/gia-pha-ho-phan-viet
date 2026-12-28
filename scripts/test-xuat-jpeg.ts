@@ -14,7 +14,7 @@ function check(name: string, cond: boolean) {
 }
 
 check('chất lượng JPEG 0,98', PRINT_JPEG_QUALITY === 0.98);
-check('khổ đầy đủ 9600px', PRINT_EXPORT_WIDTH === 9600);
+check('khổ đầy đủ 14400px', PRINT_EXPORT_WIDTH === 14400);
 check('khổ dự phòng 7200px', PRINT_EXPORT_FALLBACK_WIDTH === 7200);
 
 let gotType = '', gotQuality = 0, gotName = '';
