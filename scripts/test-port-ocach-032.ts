@@ -45,7 +45,7 @@ check('biến khung có sẵn chữ đọc đúng boolean', typeof KHUNG_IN_CO_S
 check('nhãn Đời dời phải khi khung có sẵn chữ, ngoài vùng câu đối về x 180',
   KHUNG_IN_CO_SAN_CHU
     ? genLabelCx(500) === 207.5 && genLabelCx(1200) === 180
-    : genLabelCx(280) === 120 && genLabelCx(900) === 120);
+    : genLabelCx(500) === 180 && genLabelCx(1200) === 180);
 check('vùng chữ in sẵn khung Gemini đủ 2 cột, đáy y 860',
   POSTER_KHUNG_GEMINI_CAM.length === 2 && POSTER_KHUNG_GEMINI_CAM.every((c) => c.y1 === 860 && c.x1 > c.x0));
 
