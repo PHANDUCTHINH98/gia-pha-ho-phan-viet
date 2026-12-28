@@ -68,7 +68,7 @@ export function ve360(ctx: PdfCtx, xep: Xep360, khung: AnhJpeg | null, info: Tho
   // Nền nen-full-hd.jpg (5415x3610, tỉ lệ 3:2 đúng khổ 360x240) đặt cân giữa, giữ nguyên tỉ lệ — không kéo giãn rồng/trống đồng/câu đối/cuộn thư; chữ tiêu đề có sẵn trong ảnh nên không vẽ đè.
   ctx.fillStyle = '#f7ead0';
   ctx.fillRect(0, 0, KHO_360.w, KHO_360.h);
-  if (khung) { const tiLe = Math.min(KHO_360.w / khung.width, KHO_360.h / khung.height); const rw = khung.width * tiLe; const rh = khung.height * tiLe; ctx.drawImage(khung, (KHO_360.w - rw) / 2, (KHO_360.h - rh) / 2, rw, rh); }360.w / 2);
+  if (khung) { const tiLe = Math.min(KHO_360.w / khung.width, KHO_360.h / khung.height); const rw = khung.width * tiLe; const rh = khung.height * tiLe; ctx.drawImage(khung, (KHO_360.w - rw) / 2, (KHO_360.h - rh) / 2, rw, rh); }
   // Lớp ngà mờ vùng cây cho chữ/đường nối nổi trên nền, không lấn câu đối.
   ctx.fillStyle = 'rgba(255,250,235,0.55)';
   ctx.fillRect(VUNG_CAY.x0 - 30, VUNG_CAY.y0 - 46, VUNG_CAY.x1 - VUNG_CAY.x0 + 60, VUNG_CAY.y1 - VUNG_CAY.y0 + 70);
