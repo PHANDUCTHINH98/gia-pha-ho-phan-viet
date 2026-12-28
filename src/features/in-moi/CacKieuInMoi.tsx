@@ -180,7 +180,7 @@ export function CacKieuInMoi({ members, settings, scope, calligraphyLeft, callig
               >
                 {TI_LE_IN.map((t) => (
                   <option key={t} value={t}>
-                    {t === 1 ? 'Đúng khổ 360×240' : `${Math.round(t * 100)}% (${120 * t}×${240 * t} cm)`}
+                    {t === 1 ? 'Đúng khổ 360×240' : `${Math.round(t * 100)}% (${360 * t}×${240 * t} cm)`}
                   </option>
                 ))}
               </select>
