@@ -30,8 +30,8 @@ function docCoKhungCoSanChu(): boolean {
 export const KHUNG_IN_CO_SAN_CHU = docCoKhungCoSanChu();
 export const POSTER_ZONES = {
   border: 23,
-  coupletLeft: 165,
-  coupletRight: 165,
+  coupletLeft: 330, // câu đối đỏ trên nen-full-hd.jpg rộng tới ~320mm
+  coupletRight: 330,
   labelLane: 30, // làn nhãn Đời N 2 dòng (lần 3 mục 4: 42 -> 20mm)
   titleH: 698,
   footerH: 350,
@@ -52,8 +52,8 @@ export const POSTER_COUPLET_ZONE = {
 // câu đối + triện trái x ~70-126mm, phải x ~2274-2330mm, đáy y ~370mm.
 // Ô, line và nhãn Đời không vào hai ô chữ này (đã cộng ~3mm hở mỗi phía).
 export const POSTER_KHUNG_GEMINI_CAM = [
-  { x0: 150, x1: 355, y0: 900, y1: 1740 }, // câu đối trái trên nen-full-hd.jpg
-  { x0: 3245, x1: 3450, y0: 900, y1: 1740 }, // câu đối phải trên nen-full-hd.jpg
+  { x0: 140, x1: 335, y0: 580, y1: 1630 }, // câu đối trái trên nen-full-hd.jpg
+  { x0: 3265, x1: 3460, y0: 580, y1: 1630 }, // câu đối phải trên nen-full-hd.jpg
 ] as const;
 /** Tâm x nhãn Đời: thường ở giữa làn trái; khung Gemini mà nhãn còn ở tầm chữ
  *  câu đối in sẵn thì dời sang ngay phải chữ (lệnh 032). */
