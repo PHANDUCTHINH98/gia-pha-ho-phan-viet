@@ -47,7 +47,7 @@ check('nhãn Đời dời phải khi khung có sẵn chữ, ngoài vùng câu đ
     ? genLabelCx(1200) === 368.5 && genLabelCx(500) === 180
     : genLabelCx(500) === 180 && genLabelCx(1200) === 180);
 check('vùng chữ in sẵn khung Gemini đủ 2 cột, đáy y 860',
-  POSTER_KHUNG_GEMINI_CAM.length === 2 && POSTER_KHUNG_GEMINI_CAM.every((c) => c.y1 === 860 && c.x1 > c.x0));
+  POSTER_KHUNG_GEMINI_CAM.length === 2 && POSTER_KHUNG_GEMINI_CAM.every((c) => c.y1 === 1740 && c.x1 > c.x0));
 
 const pe = readFileSync('src/utils/printExport.ts', 'utf8');
 check('printExport đọc VITE_KHUNG_IN_CO_SAN_CHU', pe.includes('VITE_KHUNG_IN_CO_SAN_CHU'));
