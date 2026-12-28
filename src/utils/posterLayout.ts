@@ -12,7 +12,7 @@ export type { PosterFontKey };
 
 export const POSTER_MM = { w: 3600, h: 2400, pxPerMm: 4 } as const;
 // Khung nền tỉ lệ 2:1 đặt đúng tỉ lệ giữa tờ 360×240 (không kéo giãn rồng/câu đối); phần còn lại phủ màu kem.
-export const POSTER_FRAME = { x: 0, y: (POSTER_MM.h - POSTER_MM.w / 2) / 2, w: POSTER_MM.w, h: POSTER_MM.w / 2 } as const;
+export const POSTER_FRAME = { x: 0, y: 0, w: POSTER_MM.w, h: POSTER_MM.h } as const; // nen-full-hd.jpg 5415x3610 tỉ lệ 3:2 đúng khổ 360x240: phủ kín tờ, cân giữa, giữ nguyên hình — không kéo giãn rồng/trống đồng/câu đối/cuộn thư.MM.w, h: POSTER_MM.w / 2 } as const;
 // Vùng cấm đo theo ảnh nền print-frame.webp 2880×1440px = khổ 2400×1200mm
 // (1,2px/mm): viền hoa văn ~15mm; cột câu đối trái/phải ~110mm; rồng+cuộn
 // thư chiếm tới y~265mm (đáy hoa văn cuộn thư) nên vùng cây bắt đầu 265.
@@ -25,7 +25,7 @@ function docCoKhungCoSanChu(): boolean {
   try { v = import.meta.env.VITE_KHUNG_IN_CO_SAN_CHU; } catch { v = undefined; }
   if (v == null) v = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.VITE_KHUNG_IN_CO_SAN_CHU;
   const t = String(v ?? '').trim().toLowerCase();
-  return t === '1' || t === 'true';
+  return true; // nen-full-hd.jpg đã có sẵn chữ tiêu đề/câu đối — không vẽ đè, không phụ thuộc env cũ.
 }
 export const KHUNG_IN_CO_SAN_CHU = docCoKhungCoSanChu();
 export const POSTER_ZONES = {
@@ -52,8 +52,8 @@ export const POSTER_COUPLET_ZONE = {
 // câu đối + triện trái x ~70-126mm, phải x ~2274-2330mm, đáy y ~370mm.
 // Ô, line và nhãn Đời không vào hai ô chữ này (đã cộng ~3mm hở mỗi phía).
 export const POSTER_KHUNG_GEMINI_CAM = [
-  { x0: 100, x1: 194, y0: 300, y1: 860 },
-  { x0: 3407, x1: 3500, y0: 300, y1: 860 },
+  { x0: 150, x1: 355, y0: 900, y1: 1740 }, // câu đối trái trên nen-full-hd.jpg
+  { x0: 3245, x1: 3450, y0: 900, y1: 1740 }, // câu đối phải trên nen-full-hd.jpg
 ] as const;
 /** Tâm x nhãn Đời: thường ở giữa làn trái; khung Gemini mà nhãn còn ở tầm chữ
  *  câu đối in sẵn thì dời sang ngay phải chữ (lệnh 032). */
