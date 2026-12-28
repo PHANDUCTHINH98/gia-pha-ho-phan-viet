@@ -1,6 +1,6 @@
 // Lệnh 021: nhận biết điện thoại / máy tính bảng / iOS để cảnh báo khi xuất
 // ảnh khổ lớn. Trình duyệt di động (nhất là Safari trên iPhone/iPad) giới hạn
-// bộ nhớ canvas, ảnh 120×240 có thể ra trắng hoặc thiếu nét mà không báo lỗi.
+// bộ nhớ canvas, ảnh 360×240 có thể ra trắng hoặc thiếu nét mà không báo lỗi.
 
 export function isIOSDevice(nav: Pick<Navigator, 'userAgent' | 'platform' | 'maxTouchPoints'> = navigator): boolean {
   const ua = nav.userAgent || '';
@@ -19,4 +19,4 @@ export function isMobileOrIOS(
 }
 
 export const MOBILE_EXPORT_WARNING =
-  'Ảnh JPEG nét cao 9600×4800px, dung lượng khoảng 10MB. Máy yếu không vẽ nổi khổ đầy đủ sẽ tự hạ xuống 7200×3600px để vẫn tải được.';
+  'Ảnh JPEG nét cao 14400×9600px, dung lượng khoảng 10MB. Máy yếu không vẽ nổi khổ đầy đủ sẽ tự hạ xuống 7200×4800px để vẫn tải được.';

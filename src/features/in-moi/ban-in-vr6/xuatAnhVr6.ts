@@ -1,7 +1,7 @@
 // Thẻ "Xuất bản in gia phả" (mục 1 hộp In ấn) vẽ theo kiểu mới (anh Hán
 // 25/12: "Sửa thẳng thẻ cũ", "bản cũ xấu. làm như bản mới em"): cùng bố cục,
 // line gọn, ô ngang đời 5–6, chữ "Giỗ", huy hiệu đời, ô chú thích như thẻ
-// Bản in 120×240 mới; vẫn xuất ảnh JPEG như cũ. printExport.renderHardPrintCanvas
+// Bản in 360×240 mới; vẫn xuất ảnh JPEG như cũ. printExport.renderHardPrintCanvas
 // chỉ gọi sang đây.
 import type { Member } from '../../../types/genealogy';
 import { membersForPrint } from '../../../utils/printVisibility';
@@ -80,5 +80,5 @@ export async function veAnhBanInGiaPha(allMembers: Member[], opts?: TuyChonAnhVr
     nguoiThuThap: docTen(KEY_THU),
     ngay: new Date(),
   });
-  return { canvas, label: 'Xuất bản in gia phả (hàng ngang, khổ 120×240)' };
+  return { canvas, label: 'Xuất bản in gia phả (hàng ngang, khổ 360×240)' };
 }

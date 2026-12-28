@@ -1,5 +1,5 @@
 // Lệnh 046 — "Kiểu in mới": các lựa chọn in THÊM, đứng riêng bên cạnh 2 lựa
-// chọn in hiện có (bản in gia phả, phả đồ trực quan 120×240). Không đổi bố
+// chọn in hiện có (bản in gia phả, phả đồ trực quan 360×240). Không đổi bố
 // cục, cách vẽ hay nút của 2 lựa chọn cũ (lời anh 24/12: "ra bản mới theo
 // hướng học hỏi thôi. còn 2 option in hiện tại ko động gì cả", "các hướng in
 // mới thì ra option thêm"). Hộp In ấn chỉ thêm một dòng gắn module này.
@@ -30,8 +30,8 @@ import { BanIn360x240 } from './ban-in-360x240/BanIn360x240';
 
 type BanCat = 'hard' | 'poster';
 const BAN_CAT: { id: BanCat; ten: string; tenFile: string }[] = [
-  { id: 'hard', ten: 'Bản in gia phả (hàng ngang)', tenFile: 'ban-in-gia-pha-120x240' },
-  { id: 'poster', ten: 'Phả đồ trực quan (theo cành)', tenFile: 'pha-do-truc-quan-120x240' },
+  { id: 'hard', ten: 'Bản in gia phả (hàng ngang)', tenFile: 'ban-in-gia-pha-360x240' },
+  { id: 'poster', ten: 'Phả đồ trực quan (theo cành)', tenFile: 'pha-do-truc-quan-360x240' },
 ];
 
 interface Props {
@@ -119,7 +119,7 @@ export function CacKieuInMoi({ members, settings, scope, calligraphyLeft, callig
         <BookOpen className="w-4 h-4 text-red-800" /> 5. Kiểu in mới (lựa chọn thêm)
       </h3>
       <p className="text-sm text-stone-600 mb-3">
-        Các kiểu in thêm, đứng riêng. Hai lựa chọn in 120×240 ở mục 1 giữ nguyên như cũ.
+        Các kiểu in thêm, đứng riêng. Hai lựa chọn in 360×240 ở mục 1 giữ nguyên như cũ.
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-stone-200 bg-white p-3 flex flex-col">
@@ -139,7 +139,7 @@ export function CacKieuInMoi({ members, settings, scope, calligraphyLeft, callig
         <div className="rounded-xl border border-stone-200 bg-white p-3 flex flex-col">
           <div className="font-bold text-sm text-stone-800">PDF in thử ở nhà (giấy A4/A3)</div>
           <p className="text-xs text-stone-600 mt-1">
-            Cắt một bản 120×240 thành nhiều tờ để in máy in gia đình, ghép lại soát chữ trước khi ra tiệm. Mỗi tờ có lề
+            Cắt một bản 360×240 thành nhiều tờ để in máy in gia đình, ghép lại soát chữ trước khi ra tiệm. Mỗi tờ có lề
             máy in, nét đứt chỗ dán chồng 10mm và nhãn hàng, cột.
           </p>
           <div className="flex flex-wrap items-center gap-2 mt-2 text-sm">
@@ -180,7 +180,7 @@ export function CacKieuInMoi({ members, settings, scope, calligraphyLeft, callig
               >
                 {TI_LE_IN.map((t) => (
                   <option key={t} value={t}>
-                    {t === 1 ? 'Đúng khổ 120×240' : `${Math.round(t * 100)}% (${120 * t}×${240 * t} cm)`}
+                    {t === 1 ? 'Đúng khổ 360×240' : `${Math.round(t * 100)}% (${120 * t}×${240 * t} cm)`}
                   </option>
                 ))}
               </select>

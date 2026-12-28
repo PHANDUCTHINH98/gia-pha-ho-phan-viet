@@ -1,5 +1,5 @@
 import { Member } from '../types/genealogy';
-import { layoutPoster, measurePoster, posterChosenOptions, POSTER_MM, KHUNG_IN_CO_SAN_CHU, type PosterLayoutOptions } from './posterLayout';
+import { layoutPoster, measurePoster, posterChosenOptions, POSTER_MM, POSTER_FRAME, KHUNG_IN_CO_SAN_CHU, type PosterLayoutOptions } from './posterLayout';
 import { POSTER_FONTS } from './posterFonts';
 import { drawPoster } from './posterDraw';
 import { measureRowPoster, type RowLayoutOptions } from './posterRowLayout';
@@ -111,8 +111,8 @@ export function getScopeLabel(scope: PrintScope, members: Member[]): string {
   if (scope.kind === 'recent3') return `3 đời gần (Đời ${maxDoi - 2}–${maxDoi})`;
   if (scope.kind === 'recent5') return `5 đời gần (Đời ${maxDoi - 4}–${maxDoi})`;
   if (scope.kind === 'all') return `Đủ ${maxDoi} đời (Đời 1–${maxDoi})`;
-  if (scope.kind === 'poster') return 'Khổ lớn 120×240 mẫu (đủ đời)';
-  if (scope.kind === 'oneGen') return `Chỉ Đời ${scope.doi ?? ''} (khổ 120×240)`;
+  if (scope.kind === 'poster') return 'Khổ lớn 360×240 mẫu (đủ đời)';
+  if (scope.kind === 'oneGen') return `Chỉ Đời ${scope.doi ?? ''} (khổ 360×240)`;
   const root = members.find((m) => m.id === scope.branchRootId);
   return root ? `Chi ${normalizeHoTen(root.ho_ten)} (Đời ${root.doi})` : 'Theo chi';
 }
@@ -1005,9 +1005,9 @@ export async function renderPrintCanvas(
 }
 
 // Anh Hán 16/12/2026: JPEG in phải nét đẹp tầm 10MB (bản 0,92/4800px
-// trên điện thoại chữ mờ). Khổ đầy đủ 9600×4800 + chất lượng 0,98.
+// trên điện thoại chữ mờ). Khổ đầy đủ 14400×9600 + chất lượng 0,98.
 export const PRINT_JPEG_QUALITY = 0.98;
-export const PRINT_EXPORT_WIDTH = 9600;
+export const PRINT_EXPORT_WIDTH = 14400;
 export const PRINT_EXPORT_FALLBACK_WIDTH = 7200;
 
 export async function canvasToJpegBlob(canvas: HTMLCanvasElement): Promise<Blob> {
@@ -1036,9 +1036,9 @@ export async function downloadCanvasJpeg(canvas: HTMLCanvasElement, fileName: st
   return blob.size;
 }
 
-// --- Bản in khổ lớn 120×240 (lệnh CL 011 lần 3) ---------------------------
+// --- Bản in khổ lớn 360×240 (lệnh CL 011 lần 3) ---------------------------
 // Xếp cây theo cành bằng contour trong posterLayout.ts (đơn vị mm), vẽ ở
-// 4px/mm = PNG 9600×4800. Font chữ trong ô chọn theo bảng 5 phương án
+// 4px/mm = PNG 14400×9600. Font chữ trong ô chọn theo bảng 5 phương án
 // (mục 5.3 nhận xét lần 2): dòng VỪA đầu tiên; dữ liệu mẫu hiện tại
 // là Barlow Semi Condensed SemiBold (chiều cao chữ hoa giữ như Be Vietnam Pro).
 
@@ -1058,7 +1058,7 @@ export function choosePosterOptions(allMembers: Member[]): PosterLayoutOptions {
     const detail = m.alternatives
       .map((a) => `${a.label}: cần ${a.needWcm.toFixed(1)}cm/${a.haveWcm.toFixed(1)}cm`)
       .join('; ');
-    throw new Error(`Phả đồ không vừa khổ 120×240 ở cỡ chữ tối thiểu (${detail}).`);
+    throw new Error(`Phả đồ không vừa khổ 360×240 ở cỡ chữ tối thiểu (${detail}).`);
   }
   return chosen;
 }
@@ -1069,7 +1069,7 @@ export function posterPlanInfo(allMembers: Member[]): string {
   const m = measurePoster(members);
   const row = m.alternatives.find((a) => a.key === m.chosenKey);
   const cm = (v: number) => v.toFixed(1).replace('.', ',');
-  if (!row) return 'Xuất phả đồ trực quan • Chữ: không có phương án vừa khổ 120×240 ở cỡ chữ tối thiểu';
+  if (!row) return 'Xuất phả đồ trực quan • Chữ: không có phương án vừa khổ 360×240 ở cỡ chữ tối thiểu';
   const chosen = posterChosenOptions(members);
   const family = POSTER_FONTS[chosen?.font ?? row.font].family;
   const early = chosen?.earlyTextScale && chosen.earlyTextScale > 1
@@ -1127,10 +1127,10 @@ export async function renderPosterCanvas(allMembers: Member[], opts?: PosterOpti
     img.onerror = () => resolve(null);
     img.src = '/images/print-frame.webp';
   });
-  if (frameImg) ctx.drawImage(frameImg, 0, 0, POSTER_MM.w, POSTER_MM.h);
+  if (frameImg) ctx.drawImage(frameImg, POSTER_FRAME.x, POSTER_FRAME.y, POSTER_FRAME.w, POSTER_FRAME.h);
 
   drawPoster(ctx, layout, members, frameImg, new Date().toLocaleDateString('vi-VN'), { ...opts, khungCoSanChu: khungInCoSanChu() });
-  return { canvas, label: 'Khổ lớn 120×240 (xếp theo cành, lệnh 011)' };
+  return { canvas, label: 'Khổ lớn 360×240 (xếp theo cành, lệnh 011)' };
 }
 
 // --- "Xuất bản in gia phả" hàng ngang nhà thờ họ (lệnh CL 012) -------------
@@ -1144,7 +1144,7 @@ export function chooseRowOptions(allMembers: Member[]): RowLayoutOptions {
     const detail = m.rows
       .map((r) => `${r.label}: ngang ${r.needWcm.toFixed(1)}/${r.haveWcm.toFixed(1)}cm, cao ${r.needHcm.toFixed(1)}/${r.haveHcm.toFixed(1)}cm`)
       .join('; ');
-    throw new Error(`Xuất bản in gia phả không vừa khổ 120×240 (${detail}).`);
+    throw new Error(`Xuất bản in gia phả không vừa khổ 360×240 (${detail}).`);
   }
   return m.chosen;
 }
@@ -1155,13 +1155,13 @@ export function hardPrintPlanInfo(allMembers: Member[]): string {
   const m = measureRowPoster(members);
   const row = m.rows.find((r) => r.key === m.chosenKey);
   const cm = (v: number) => v.toFixed(1).replace('.', ',');
-  if (!row) return 'Xuất bản in gia phả • không có phương án vừa khổ 120×240';
+  if (!row) return 'Xuất bản in gia phả • không có phương án vừa khổ 360×240';
   const family = POSTER_FONTS[row.font].family;
   return `Xuất bản in gia phả • Chữ: ${family} • chữ nhỏ nhất: tên cao ${cm(row.minMainCap)}mm, dòng phụ cao ${cm(row.minSubCap)}mm • ${row.crossings} chỗ cắt line (khác màu)`;
 }
 
 // Anh Hán 25/12 "Sửa thẳng thẻ cũ", "bản cũ xấu. làm như bản mới em": thẻ này
-// vẽ theo kiểu Bản in 120×240 mới (module in-moi/ban-in-vr6), vẫn xuất JPEG.
+// vẽ theo kiểu Bản in 360×240 mới (module in-moi/ban-in-vr6), vẫn xuất JPEG.
 export async function renderHardPrintCanvas(allMembers: Member[], opts?: PosterOptions) {
   const { veAnhBanInGiaPha } = await import('../features/in-moi/ban-in-vr6/xuatAnhVr6');
   return veAnhBanInGiaPha(allMembers, opts);

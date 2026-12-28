@@ -49,20 +49,20 @@ interface PrintEdition {
 }
 
 // Phần in đúng 2 lựa chọn (lệnh CL 012 + bổ sung):
-// khổ 120×240 đủ đời. Lựa chọn 1 (hàng ngang) được chọn sẵn khi mở hộp in.
+// khổ 360×240 đủ đời. Lựa chọn 1 (hàng ngang) được chọn sẵn khi mở hộp in.
 type PrintChoice = 'hard' | 'poster';
 const PRINT_CHOICES: { id: PrintChoice; title: string; desc: string; fileName: string }[] = [
   {
     id: 'hard',
     title: 'Xuất bản in gia phả',
-    desc: 'Hàng ngang mỗi đời một hàng, line đỏ/xanh không chồng — in cứng treo nhà thờ họ, khổ 120×240',
-    fileName: 'ban-in-gia-pha-120x240.jpg',
+    desc: 'Hàng ngang mỗi đời một hàng, line đỏ/xanh không chồng — in cứng treo nhà thờ họ, khổ 360×240',
+    fileName: 'ban-in-gia-pha-360x240.jpg',
   },
   {
     id: 'poster',
     title: 'Xuất phả đồ trực quan',
-    desc: 'Xếp theo cành, cha nằm giữa trên các con — xem trực quan, khổ 120×240',
-    fileName: 'pha-do-truc-quan-120x240.jpg',
+    desc: 'Xếp theo cành, cha nằm giữa trên các con — xem trực quan, khổ 360×240',
+    fileName: 'pha-do-truc-quan-360x240.jpg',
   },
 ];
 
@@ -202,8 +202,8 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
 
 
   // Anh Hán 16/12/2026: điện thoại và máy tính đều xuất khổ đầy đủ
-  // 9600×4800, JPEG 0,98 (~10MB) cho nét. Máy yếu vẽ/nén lỗi ở khổ đầy
-  // đủ thì tự thử lại 7200×3600 (vẫn nét hơn hẳn bản 4800 cũ).
+  // 14400×9600, JPEG 0,98 (~10MB) cho nét. Máy yếu vẽ/nén lỗi ở khổ đầy
+  // đủ thì tự thử lại 7200×4800 (vẫn nét hơn hẳn bản 4800 cũ).
   const renderAndEncode = async (
     render: typeof renderPosterCanvas,
     scopeMembers: Member[],
@@ -348,10 +348,10 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
           {/* B1 — Chọn phạm vi + xem trước + tải ảnh */}
           <section>
             <h3 className="font-bold text-stone-800 mb-2 flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-red-800" /> 1. Xuất ảnh JPEG khổ 120×240 nét cao (~10MB)
+              <ImageIcon className="w-4 h-4 text-red-800" /> 1. Xuất ảnh JPEG khổ 360×240 nét cao (~10MB)
             </h3>
             <p className="text-sm text-stone-600 mb-3">
-              Ảnh khổ 120×240 đủ đời, nền rồng + chiếu thư, chồng đỏ, vợ đen,
+              Ảnh khổ 360×240 đủ đời, nền rồng + chiếu thư, chồng đỏ, vợ đen,
               con gái xanh. Chọn một trong hai bản dưới đây để mang ra tiệm in khổ lớn.
             </p>
             {onMobile && (
@@ -381,7 +381,7 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
               ))}
             </div>
             <div className="text-sm text-stone-700 mb-2">
-              Đang chọn: <b>{choiceInfo.title}</b> — khổ 120×240 đủ đời — <b>{scopeCount} người</b>
+              Đang chọn: <b>{choiceInfo.title}</b> — khổ 360×240 đủ đời — <b>{scopeCount} người</b>
             </div>
             <div className="text-xs text-stone-500 mb-2">{planInfo}</div>
             <div className="rounded-xl border border-stone-200 bg-[#f7ead0] overflow-auto max-h-[46vh]">
@@ -394,7 +394,7 @@ export function PrintModal({ open, onClose, members, settings, avatarUrls, isAdm
                 <div className="p-6 text-center">
                   {/* 028: ô này là chỗ xem trước; cây không vừa khổ thì không vẽ được ảnh */}
                   <div className="text-sm font-semibold text-red-800">
-                    Chưa xem trước được: {previewState.message.includes('không vừa') ? 'cây chưa vừa khổ 120×240.' : 'vẽ ảnh bị lỗi.'}
+                    Chưa xem trước được: {previewState.message.includes('không vừa') ? 'cây chưa vừa khổ 360×240.' : 'vẽ ảnh bị lỗi.'}
                   </div>
                   <div className="text-xs text-red-700 mt-2">{previewState.message}</div>
                 </div>

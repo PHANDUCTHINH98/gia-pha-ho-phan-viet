@@ -1,5 +1,9 @@
 # Nhật ký cập nhật
 
+## v1.7.0 — 28/12/2026 (Toàn bộ bản in tranh 360×240cm)
+- Mọi thẻ in tranh đều khổ **360×240cm**: bản in mới (JPEG 14400×9600, PDF 3600×2400mm), bộ tranh theo chi (mỗi tờ 360×240), bản một tờ toàn họ giữ nguyên, PDF in thử cắt từ bản 360×240 (50% = 180×120, 25% = 90×60). Không còn khổ 120×240 trong giao diện in tranh. Phả ký sách A4 giữ nguyên.
+- Khung nền 2:1 đặt đúng tỉ lệ giữa tờ, không kéo giãn rồng/câu đối; vùng cây 324,0×132,9cm.
+
 ## v1.6.0 — 25/12/2026 (Bản in 120×240 mới: file PDF nét, line gọn, ô ngang)
 - Hộp **In ấn** → mục 5 có thêm thẻ **Bản in 120×240 mới (file PDF nét)**: nút **Tải PDF in 120×240** cho file PDF đúng khổ 1200×2400mm, chữ và line là nét vector nên phóng to vẫn sắc, mang thẳng ra tiệm in (~1MB); nút **Tải ảnh xem trước** cho JPEG 4800×2400 để gửi Zalo. Có 2 ô Người lập, Người thu thập (để trống thì không in, lưu trên máy).
 - **Thẻ "Xuất bản in gia phả" (mục 1) đổi sang kiểu mới**, vẫn xuất JPEG 9600×4800 như trước. Không còn kiểu vẽ cũ. Thẻ "Xuất phả đồ trực quan" không đổi.

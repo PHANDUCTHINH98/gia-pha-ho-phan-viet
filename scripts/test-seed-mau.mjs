@@ -1,4 +1,4 @@
-// Test seed họ Mẫu: 44 người, 9 đời (vừa khổ in 120×240 cả hai lựa chọn),
+// Test seed họ Mẫu: 44 người, 9 đời (vừa khổ in 360×240 cả hai lựa chọn),
 // R1–R8 sạch, đủ ca đặc biệt 005, xưng hô đời 9 gọi tổ đời 1.
 // Chạy: node --experimental-strip-types scripts/test-seed-mau.mjs
 import fs from 'node:fs';

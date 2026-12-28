@@ -2,7 +2,7 @@
 // duyệt (printExport.renderPosterCanvas) và script xuất PNG bằng Node
 // (@napi-rs/canvas) để hai đường vẽ giống hệt nhau. Lệnh CL 011 lần 3.
 import type { Member } from '../types/genealogy';
-import { POSTER_MM, POSTER_TITLE_ZONE, POSTER_COUPLET_ZONE, GEN_LABEL, type PosterLabel, type PosterLayout } from './posterLayout';
+import { POSTER_MM, POSTER_FRAME, POSTER_TITLE_ZONE, POSTER_COUPLET_ZONE, GEN_LABEL, type PosterLabel, type PosterLayout } from './posterLayout';
 import { POSTER_FONTS } from './posterFonts';
 
 /** Nhãn đời ô ngang "ĐỜI N" một dòng, chữ trắng căn giữa nền đỏ (lệnh 023). */
@@ -106,7 +106,7 @@ export function drawPoster(
   const fontSpec = POSTER_FONTS[layout.font];
   ctx.fillStyle = '#f7ead0';
   ctx.fillRect(0, 0, POSTER_MM.w, POSTER_MM.h);
-  if (frameImg) ctx.drawImage(frameImg, 0, 0, POSTER_MM.w, POSTER_MM.h);
+  if (frameImg) ctx.drawImage(frameImg, POSTER_FRAME.x, POSTER_FRAME.y, POSTER_FRAME.w, POSTER_FRAME.h);
   drawPosterTitle(ctx, members, text);
   const mmFont = (weight: number, mm: number, family = fontSpec.family) => {
     ctx.font = `${weight} ${mm}px "${family}", "Be Vietnam Pro", sans-serif`;
@@ -212,7 +212,7 @@ export function drawPoster(
   ctx.fillStyle = '#57534e';
   ctx.textAlign = 'center';
   ctx.fillText(
-    `Khổ 120×240 cm • ${members.length} người • In ngày ${dateStr}`,
+    `Khổ 360×240 cm • ${members.length} người • In ngày ${dateStr}`,
     POSTER_MM.w / 2,
     POSTER_MM.h - 38, // trên viền hoa văn, dưới vùng cây
   );

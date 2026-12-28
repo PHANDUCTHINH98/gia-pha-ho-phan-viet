@@ -1,5 +1,5 @@
 // Anh Hán 16/12/2026: xuất in JPEG nét cao ~10MB, điện thoại + máy tính
-// đều khổ đầy đủ 9600×4800, chất lượng 0,98; máy yếu tự hạ 7200×3600.
+// đều khổ đầy đủ 14400×9600, chất lượng 0,98; máy yếu tự hạ 7200×4800.
 import { readFileSync } from 'node:fs';
 import {
   PRINT_EXPORT_FALLBACK_WIDTH,
@@ -31,14 +31,14 @@ const canvas = {
     gotType = type; gotQuality = quality; cb(new Blob(['x']));
   },
 } as unknown as HTMLCanvasElement;
-await downloadCanvasJpeg(canvas, 'ban-in-gia-pha-120x240.jpg');
+await downloadCanvasJpeg(canvas, 'ban-in-gia-pha-360x240.jpg');
 check('toBlob image/jpeg', gotType === 'image/jpeg');
 check('toBlob quality 0,98', gotQuality === 0.98);
 check('tên file .jpg', gotName.endsWith('.jpg'));
 
 const modal = readFileSync('src/components/print/PrintModal.tsx', 'utf8');
-check('2 file in .jpg', modal.includes('ban-in-gia-pha-120x240.jpg') && modal.includes('pha-do-truc-quan-120x240.jpg'));
-check('không còn file in .png', !modal.includes('120x240.png') && !modal.includes('ban-cuoi-${ymd}.png'));
+check('2 file in .jpg', modal.includes('ban-in-gia-pha-360x240.jpg') && modal.includes('pha-do-truc-quan-360x240.jpg'));
+check('không còn file in .png', !modal.includes('360x240.png') && !modal.includes('ban-cuoi-${ymd}.png'));
 check('nhãn JPEG nét cao ~10MB', modal.includes('Xuất ảnh JPEG') && modal.includes('Tải ảnh JPEG') && modal.includes('~10MB'));
 check('điện thoại không bị chặn tải', !modal.includes('Điện thoại chỉ xem trước được') && !modal.includes('window.innerWidth < 768'));
 check('không còn hạ khổ điện thoại 4800', !modal.includes('onMobile ? 4800'));
@@ -47,7 +47,7 @@ check('báo dung lượng MB sau tải', modal.includes('formatMb(res.blob.size)
 
 const device = readFileSync('src/utils/device.ts', 'utf8');
 check('lưu ý di động ghi 9600/~10MB/dự phòng 7200',
-  device.includes('9600×4800') && device.includes('10MB') && device.includes('7200×3600'));
+  device.includes('14400×9600') && device.includes('10MB') && device.includes('7200×4800'));
 
 console.log(`test-xuat-jpeg: ${passed} đạt, ${failed} lỗi`);
 if (failed) process.exit(1);

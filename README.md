@@ -5,7 +5,7 @@ theo đời, tìm người không dấu, tra xưng hô, đề xuất sửa thôn
 duyệt, nhật ký sửa kể cả Admin, kiểm tra dữ liệu tự động, xác nhận thông
 tin theo chi (Tiến độ xác nhận: Hiển thị danh sách Tất cả/Đã/Chưa, nút XÁC NHẬN một chạm), sắp xếp thứ tự vợ lên/xuống, ẩn người khỏi phả đồ online và bản in, nhắc ngày giỗ,
 ảnh đại diện/ảnh mộ, biệt danh, nơi an táng, link bản đồ, đường kim vàng
-về cụ tổ khi chạm/rê chuột vào ô, và in phả đồ khổ lớn 120×240 cm (hai
+về cụ tổ khi chạm/rê chuột vào ô, và in phả đồ khổ lớn 360×240 cm (hai
 lựa chọn "Xuất bản in gia phả" hàng ngang và "Xuất phả đồ trực quan" theo
 cành; ô ngang đời 1–4 chữ to hơn, vạch chia từng người, xuất JPEG nét cao
 khoảng 10MB tải ngay trên điện thoại).
@@ -13,7 +13,7 @@ khoảng 10MB tải ngay trên điện thoại).
 Bản này chỉ kèm dữ liệu giả họ "Mẫu" (44 người, 9 đời) để xem thử, có
 đủ các ca thường gặp: nhiều vợ, con nuôi, con nối theo mẹ, liệt sỹ, chưa
 rõ còn sống hay đã mất, người ngoài họ lấy vào và nhánh đứt. Không giới
-hạn số đời trên cây web. Lưu ý: bản in khổ 120×240 được thiết kế cho
+hạn số đời trên cây web. Lưu ý: bản in khổ 360×240 được thiết kế cho
 khoảng 9 đời; họ nhiều đời hơn app sẽ báo không vừa khổ thay vì in chữ
 quá nhỏ.
 
@@ -27,7 +27,7 @@ Chi tiết một người (ca nhiều vợ):
 
 ![Chi tiết người họ Mẫu](docs/chi-tiet-nguoi-mau.png)
 
-Bản in gia phả hàng ngang khổ 120×240 cm (họ Mẫu ít người nên cây nằm
+Bản in gia phả hàng ngang khổ 360×240 cm (họ Mẫu ít người nên cây nằm
 giữa khổ; họ đông người cây sẽ trải rộng hơn):
 
 ![Bản in gia phả họ Mẫu](docs/ban-in-gia-pha-mau.png)
@@ -261,14 +261,14 @@ xác nhận hay đề xuất sửa. Bù lại, mọi thay đổi đều ghi vào
 gõ, thời gian, giá trị cũ và mới) và Admin hoàn tác được. Chỉ chia mật khẩu
 Thành viên trong con cháu trong họ, và đổi mật khẩu khi nghi bị lộ.
 
-Xuất ảnh in khổ 120×240 ra JPEG 9600×4800px chất lượng cao (khoảng
+Xuất ảnh in khổ 360×240 ra JPEG 14400×9600px chất lượng cao (khoảng
 10MB), bấm tải ngay trên điện thoại được; máy yếu tự thử lại khổ nhỏ hơn
 để vẫn tải được.
 
-Bản in 120×240 mới (từ v1.6.0): mục 5 trong hộp **In ấn** có thẻ **Bản in
-120×240 mới (file PDF nét)**. **Tải PDF in 120×240** cho file PDF đúng khổ, chữ
+Bản in 360×240 mới (từ v1.6.0): mục 5 trong hộp **In ấn** có thẻ **Bản in
+360×240 mới (file PDF nét)**. **Tải PDF in 360×240** cho file PDF đúng khổ, chữ
 và line nét ở mọi cỡ, mang thẳng ra tiệm in; **Tải ảnh xem trước** cho JPEG
-4800×2400 để gửi Zalo. Thẻ "Xuất bản in gia phả" ở mục 1 cũng vẽ theo kiểu này
+7200×4800 để gửi Zalo. Thẻ "Xuất bản in gia phả" ở mục 1 cũng vẽ theo kiểu này
 (line gọn, ô ngang cho suất đinh còn sống đời 5–6, nhãn đời tròn, ô chú thích
 có ngày in dương và âm, người lập, số người), vẫn xuất JPEG. Người đã mất chưa
 có năm mất ghi "Giỗ dd/mm" nếu có ngày giỗ, còn không thì "Đã mất". Đặt ảnh
@@ -281,7 +281,7 @@ Kiểu in mới (từ v1.4.0): mục 5 trong hộp **In ấn** là các lựa ch
   và các con (bấm tên để nhảy tới mục người đó); người thiếu thông tin có dòng
   "Còn thiếu". Bấm **In hoặc lưu PDF**, chọn "Lưu dưới dạng PDF" để có file.
   Người bỏ tích "hiển thị in" không có trong sách.
-- **PDF in thử A4/A3**: chọn một trong 2 bản in 120×240, giấy A4 hoặc A3 và cỡ
+- **PDF in thử A4/A3**: chọn một trong 2 bản in 360×240, giấy A4 hoặc A3 và cỡ
   25%, 50% hoặc đúng khổ; app báo trước số tờ (vd A4 50% = 20 tờ, A3 50% = 9
   tờ) rồi tải file PDF để in máy in gia đình, ghép lại soát chữ. Mỗi tờ chừa lề
   máy in 6mm, có nét đứt chỗ dán chồng 10mm và nhãn "Hàng, cột".

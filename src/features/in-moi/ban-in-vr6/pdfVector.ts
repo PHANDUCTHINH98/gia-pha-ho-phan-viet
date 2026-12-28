@@ -1,4 +1,4 @@
-// PDF vector khổ thật 1200×2400mm cho "Bản in Vr6" (kiểu in mới).
+// PDF vector khổ thật 2400×3600mm cho "Bản in Vr6" (kiểu in mới).
 // PdfCtx nhận đúng các lệnh vẽ canvas mà veVr6/posterDraw dùng và ghi thành
 // lệnh vẽ PDF: chữ, ô, line, huy hiệu là nét vector (phóng to bao nhiêu cũng
 // sắc), chỉ ảnh khung là ảnh. Font Barlow (public/fonts) nhúng nguyên file

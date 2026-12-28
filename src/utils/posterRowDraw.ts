@@ -3,7 +3,7 @@
 // Cách vẽ ô/nhãn/chân trang như bản theo cành 011 (posterDraw), chỉ khác
 // line: nét 0,9mm, đỏ/xanh xen kẽ theo nhà, nối theo mẹ đứt nét cam.
 import type { Member } from '../types/genealogy';
-import { POSTER_MM } from './posterLayout';
+import { POSTER_MM, POSTER_FRAME } from './posterLayout';
 import { ROW_GAPS, type RowLayout } from './posterRowLayout';
 import { POSTER_FONTS } from './posterFonts';
 import { drawGenLabel, drawPosterTitle, type PosterTextSettings } from './posterDraw';
@@ -22,7 +22,7 @@ export function drawRowPoster(
   const fontSpec = POSTER_FONTS[layout.font];
   ctx.fillStyle = '#f7ead0';
   ctx.fillRect(0, 0, POSTER_MM.w, POSTER_MM.h);
-  if (frameImg) ctx.drawImage(frameImg, 0, 0, POSTER_MM.w, POSTER_MM.h);
+  if (frameImg) ctx.drawImage(frameImg, POSTER_FRAME.x, POSTER_FRAME.y, POSTER_FRAME.w, POSTER_FRAME.h);
   drawPosterTitle(ctx, members, text);
   const mmFont = (weight: number, mm: number, family = fontSpec.family) => {
     ctx.font = `${weight} ${mm}px "${family}", "Be Vietnam Pro", sans-serif`;
@@ -129,7 +129,7 @@ export function drawRowPoster(
   ctx.fillStyle = '#57534e';
   ctx.textAlign = 'center';
   ctx.fillText(
-    `Khổ 120×240 cm • ${members.length} người • In ngày ${dateStr}`,
+    `Khổ 360×240 cm • ${members.length} người • In ngày ${dateStr}`,
     POSTER_MM.w / 2,
     POSTER_MM.h - 38,
   );

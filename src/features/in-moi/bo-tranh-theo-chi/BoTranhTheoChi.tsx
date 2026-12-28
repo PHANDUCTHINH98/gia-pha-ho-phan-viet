@@ -1,5 +1,5 @@
 // Lệnh 060 — thẻ "Bộ tranh theo chi (họ đông người)" trong mục Kiểu in mới.
-// Họ vừa một tờ 120×240 thì thẻ chỉ nhắc dùng Bản in 120×240 mới. Họ quá
+// Họ vừa một tờ 360×240 thì thẻ chỉ nhắc dùng Bản in 360×240 mới. Họ quá
 // đông: bấm "Chia bộ tranh" ra tờ tổng + mỗi chi một tờ, tải PDF từng tờ.
 // Các thẻ in cũ không đổi; CacKieuInMoi chỉ thêm một dòng gắn thẻ này.
 import { useState } from 'react';
@@ -20,7 +20,7 @@ interface Props {
   calligraphyRight?: string;
 }
 
-// Dùng chung tên người lập / thu thập với thẻ Bản in 120×240 mới.
+// Dùng chung tên người lập / thu thập với thẻ Bản in 360×240 mới.
 const KEY_LAP = 'gia_pha_vr6_nguoi_lap';
 const KEY_THU = 'gia_pha_vr6_nguoi_thu_thap';
 const KHUNG = ['/images/print-frame-hd.jpg', '/images/print-frame.webp'];
@@ -97,7 +97,7 @@ export function BoTranhTheoChi({ members, settings, calligraphyLeft, calligraphy
       nguoiThuThap: localStorage.getItem(KEY_THU) ?? '',
       ngay: new Date(),
     }, to.nhan);
-    const pdf = await ghiPdf(ctx, undefined, `Gia pha 120x240 - ${to.nhan}`);
+    const pdf = await ghiPdf(ctx, undefined, `Gia pha 360x240 - ${to.nhan}`);
     const blob = new Blob([pdf as BlobPart], { type: 'application/pdf' });
     const ten = `bo-tranh-${String(stt).padStart(2, '0')}-${to.tenFile}.pdf`;
     downloadBlob(blob, ten);
@@ -133,15 +133,15 @@ export function BoTranhTheoChi({ members, settings, calligraphyLeft, calligraphy
     <div className="rounded-xl border border-stone-200 bg-white p-3 flex flex-col sm:col-span-2">
       <div className="font-bold text-sm text-stone-800">Bộ tranh theo chi (họ đông người)</div>
       <p className="text-xs text-stone-600 mt-1">
-        Họ quá đông để vừa một tờ 120×240: in một tờ tổng tới đời còn vừa, cộng mỗi chi một tờ có đường lên tổ
-        (các cụ trực hệ từ Đời 1). Chi quá to thì tự chia xuống chi con. Mỗi tờ là một file PDF khổ 120×240, kiểu
-        như Bản in 120×240 mới.
+        Họ quá đông để vừa một tờ 360×240: in một tờ tổng tới đời còn vừa, cộng mỗi chi một tờ có đường lên tổ
+        (các cụ trực hệ từ Đời 1). Chi quá to thì tự chia xuống chi con. Mỗi tờ là một file PDF khổ 360×240, kiểu
+        như Bản in 360×240 mới.
       </p>
       <button type="button" onClick={chia} disabled={busy} className={`mt-2 self-start ${nut}`}>
         <Layers className="w-4 h-4" /> {bo ? 'Chia lại bộ tranh' : 'Chia bộ tranh'}
       </button>
       {bo && vuaMotTo && (
-        <div className="text-sm text-stone-700 mt-2">Họ mình vừa một tờ 120×240 ({bo.tong} người), hãy dùng Bản in 120×240 mới.</div>
+        <div className="text-sm text-stone-700 mt-2">Họ mình vừa một tờ 360×240 ({bo.tong} người), hãy dùng Bản in 360×240 mới.</div>
       )}
       {bo && !vuaMotTo && (
         <div className="mt-2 flex flex-col gap-1">

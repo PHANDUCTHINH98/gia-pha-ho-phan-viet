@@ -1,4 +1,4 @@
-// Lệnh CL 011 — xếp phả đồ khổ 120×240 theo cành (contour), đơn vị mm.
+// Lệnh CL 011 — xếp phả đồ khổ 360×240 theo cành (contour), đơn vị mm.
 // Hàm thuần: không DOM/canvas. renderPosterCanvas chỉ vẽ theo kết quả này.
 // Lần 2 (nhận xét CL 13/12): bề ngang đo bằng xếp thật contour từng đời,
 // không phải số cột lá × bề rộng ô. Anh em liền nhau không con gom thành
@@ -10,7 +10,9 @@ import { POSTER_FONTS, type PosterFontKey } from './posterFonts';
 
 export type { PosterFontKey };
 
-export const POSTER_MM = { w: 2400, h: 1200, pxPerMm: 4 } as const;
+export const POSTER_MM = { w: 3600, h: 2400, pxPerMm: 4 } as const;
+// Khung nền tỉ lệ 2:1 đặt đúng tỉ lệ giữa tờ 360×240 (không kéo giãn rồng/câu đối); phần còn lại phủ màu kem.
+export const POSTER_FRAME = { x: 0, y: (POSTER_MM.h - POSTER_MM.w / 2) / 2, w: POSTER_MM.w, h: POSTER_MM.w / 2 } as const;
 // Vùng cấm đo theo ảnh nền print-frame.webp 2880×1440px = khổ 2400×1200mm
 // (1,2px/mm): viền hoa văn ~15mm; cột câu đối trái/phải ~110mm; rồng+cuộn
 // thư chiếm tới y~265mm (đáy hoa văn cuộn thư) nên vùng cây bắt đầu 265.
@@ -27,31 +29,31 @@ function docCoKhungCoSanChu(): boolean {
 }
 export const KHUNG_IN_CO_SAN_CHU = docCoKhungCoSanChu();
 export const POSTER_ZONES = {
-  border: 15,
-  coupletLeft: 110,
-  coupletRight: 110,
-  labelLane: 20, // làn nhãn Đời N 2 dòng (lần 3 mục 4: 42 -> 20mm)
-  titleH: 265,
-  footerH: 34,
+  border: 23,
+  coupletLeft: 165,
+  coupletRight: 165,
+  labelLane: 30, // làn nhãn Đời N 2 dòng (lần 3 mục 4: 42 -> 20mm)
+  titleH: 698,
+  footerH: 350,
 } as const;
 // Phần giấy trơn giữa hai trục cuộn thư (đo trên ảnh nền, nhận xét CL 017
 // mục 1): chữ tiêu đề chỉ nằm trong ô này, rộng tối đa 190mm, hai dòng
 // tâm y 145/180mm. posterDraw vẽ đúng hằng số này, script kiểm dùng chung.
 export const POSTER_TITLE_ZONE = {
-  x0: 1110, x1: 1310, y0: 125, y1: 195, maxTextW: 190, line1Y: 145, line2Y: 180,
+  x0: 1665, x1: 1965, y0: 488, y1: 593, maxTextW: 285, line1Y: 518, line2Y: 570,
 } as const;
 // Chữ câu đối dọc (CL 017 mục 2): rộng tối đa 62mm, tâm x 74 / 2400-74,
 // chữ nằm trong x 42-106 (phải 2294-2358) để nhãn Đời cách mép chữ ≥3mm.
 export const POSTER_COUPLET_ZONE = {
-  leftCx: 74, rightCx: 2326, maxTextW: 62,
-  leftTextX0: 42, leftTextX1: 106, rightTextX0: 2294, rightTextX1: 2358,
+  leftCx: 111, rightCx: 3489, maxTextW: 93,
+  leftTextX0: 63, leftTextX1: 159, rightTextX0: 3441, rightTextX1: 3537,
 } as const;
 // Khung Gemini mới 16/12/2026 (4096×2048): rồng+chiếu thư tới y ~255mm,
 // câu đối + triện trái x ~70-126mm, phải x ~2274-2330mm, đáy y ~370mm.
 // Ô, line và nhãn Đời không vào hai ô chữ này (đã cộng ~3mm hở mỗi phía).
 export const POSTER_KHUNG_GEMINI_CAM = [
-  { x0: 67, x1: 129, y0: 0, y1: 373 },
-  { x0: 2271, x1: 2333, y0: 0, y1: 373 },
+  { x0: 100, x1: 194, y0: 300, y1: 860 },
+  { x0: 3407, x1: 3500, y0: 300, y1: 860 },
 ] as const;
 /** Tâm x nhãn Đời: thường ở giữa làn trái; khung Gemini mà nhãn còn ở tầm chữ
  *  câu đối in sẵn thì dời sang ngay phải chữ (lệnh 032). */
@@ -116,7 +118,7 @@ const textGrow = (doi: number, o?: PosterLayoutOptions) => {
 };
 // Lệnh 028 (mang từ -Ocach 015 lần 3 sửa 2, anh Hán đã duyệt): cỡ chữ các đời
 // gần đều. Đời 1–2 chỉ lớn hơn đời 5+ khoảng 1/3, đời 3–4 khoảng 1/6 (trước
-// là 15/10mm, gấp 2,7 lần) nên hàng đời trên thấp lại, 385 người vừa 120×240.
+// là 15/10mm, gấp 2,7 lần) nên hàng đời trên thấp lại, 385 người vừa 360×240.
 export const fontMainMm = (doi: number, o?: PosterLayoutOptions) => {
   const base = o?.mainFont5 ?? 5.6;
   return (doi <= 2 ? base * 4 / 3 : doi <= 4 ? base * 7 / 6 : base) * fontScale(o) * textGrow(doi, o);
@@ -403,7 +405,7 @@ export interface PosterBand { doi: number; foldRow: number; y: number; h: number
  *  r = w/2 giữ cho script kiểm cũ đo khoảng hở với câu đối. */
 export interface PosterLabel { doi: number; cx: number; cy: number; r: number; w: number; h: number }
 /** Kích thước nhãn đời ô ngang (mm), dùng chung bản in và phả đồ. */
-export const GEN_LABEL = { w: 18, h: 9, fontMm: 4.6, radiusMm: 2 } as const;
+export const GEN_LABEL = { w: 27, h: 13.5, fontMm: 6.9, radiusMm: 3 } as const;
 
 /** Nhãn đời (hình chữ nhật) có chạm ô hay đoạn line nào không. */
 export function genLabelHits(
