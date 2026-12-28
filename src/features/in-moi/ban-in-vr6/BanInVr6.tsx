@@ -25,7 +25,7 @@ interface Props {
 const KEY_LAP = 'gia_pha_vr6_nguoi_lap';
 const KEY_THU = 'gia_pha_vr6_nguoi_thu_thap';
 /** Ảnh khung nét (anh Hán cung cấp sau, ≥9600px). Chưa có thì dùng khung thường. */
-const KHUNG_NET = ['/images/print-frame-hd.jpg', '/images/print-frame.webp'];
+const KHUNG_NET = ['/images/nen-full-hd.jpg', '/images/print-frame.webp'];
 const mb = (n: number) => `${(n / 1048576).toFixed(1).replace('.', ',')}MB`;
 
 function taiAnh(src: string): Promise<HTMLImageElement | null> {
