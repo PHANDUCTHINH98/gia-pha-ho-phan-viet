@@ -103,6 +103,7 @@ export function BanIn360x240({ members, settings }: Props) {
       </p>
       <div className="text-sm text-stone-700 mt-2">
         {xep.tong} người • {xep.soDoi} đời • chữ hoa tên khoảng {xep.chuHoaMm.toFixed(1).replace('.', ',')}mm
+        {xep.tenHaiCot > 0 && ` • ${xep.tenHaiCot} tên dài chia 2 cột`}
       </div>
       {!xep.vua && <div className="text-sm text-red-800 mt-1">{xep.lyDo}</div>}
       <button

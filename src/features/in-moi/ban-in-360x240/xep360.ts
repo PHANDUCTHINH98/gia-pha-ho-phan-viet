@@ -26,6 +26,10 @@ export interface O360 {
   x: number; y: number; w: number; h: number;
   /** Chỉ số nhánh đời IV (0..8) để tô viền; -1 nếu không thuộc nhánh nào. */
   nhanh: number;
+  /** Cỡ chữ riêng của ô này (mm): bằng cỡ chính, chỉ tên quá dài mới thu nhỏ. */
+  coChuMm: number;
+  /** Tên đã chia cột dọc: 1 cột thường, tên dài chia 2 cột để giữ cỡ chữ chính. */
+  cotTen: string[];
 }
 export interface Duong360 {
   loai: 'cha-con' | 'vo-chong';
@@ -48,8 +52,11 @@ export interface Xep360 {
   /** Cỡ chữ tên (mm, cỡ font) và chiều cao chữ hoa ước tính (mm). */
   coChuMm: number;
   chuHoaMm: number;
-  /** Tên dài nhất (số ký tự) — quyết định cỡ chữ. */
+  /** Tên dài nhất (số ký tự). Tên dài chia 2 cột/thu nhỏ riêng, không kéo cỡ toàn tờ. */
   tenDaiNhat: number;
+  /** Số tên phải chia 2 cột và cỡ chữ nhỏ nhất trên tờ (mm). */
+  tenHaiCot: number;
+  coChuNhoNhatMm: number;
 }
 
 const tam = (o: O360) => o.x + o.w / 2;
@@ -106,6 +113,38 @@ function nhanhCua(ms: Member[], byId: Map<string, Member>): Map<string, number> 
   return out;
 }
 
+/** Chiều cao dọc của một cột tên (mm): mỗi ký tự cao ~0,92 cỡ chữ, chừa 16mm phụ. */
+const caoCot = (soKyTu: number, coChu: number) => soKyTu * coChu * 0.92 + 16;
+
+/**
+ * Chia tên thành cột dọc ở cỡ chữ chính: vừa 1 cột thì 1 cột; dài hơn thì
+ * chia 2 cột cân nhau theo ranh giới từ (từ đơn quá dài thì cắt giữa ký tự).
+ * Chỉ khi 2 cột vẫn tràn chiều cao ô mới thu nhỏ riêng tên đó.
+ */
+export function chiaCotTen(hoTen: string, coChuChinh: number, caoO: number): { cotTen: string[]; coChuMm: number } {
+  const ten = hoTen.normalize('NFC').toUpperCase().trim().replace(/\s+/g, ' ');
+  const dai = [...ten].length;
+  if (caoCot(dai, coChuChinh) <= caoO) return { cotTen: [ten], coChuMm: coChuChinh };
+  const tu = ten.split(' ');
+  let cot: string[];
+  if (tu.length > 1) {
+    // Điểm cắt từ làm hai cột lệch nhau ít nhất.
+    let best = 1; let lech = Infinity;
+    for (let i = 1; i < tu.length; i++) {
+      const a = [...tu.slice(0, i).join(' ')].length;
+      const b = [...tu.slice(i).join(' ')].length;
+      if (Math.abs(a - b) < lech) { lech = Math.abs(a - b); best = i; }
+    }
+    cot = [tu.slice(0, best).join(' '), tu.slice(best).join(' ')];
+  } else {
+    const kyTu = [...ten]; const nua = Math.ceil(kyTu.length / 2);
+    cot = [kyTu.slice(0, nua).join(''), kyTu.slice(nua).join('')];
+  }
+  const daiNhatCot = Math.max(...cot.map((c) => [...c].length));
+  const coChuMm = Math.min(coChuChinh, (caoO - 16) / Math.max(1, daiNhatCot * 0.92));
+  return { cotTen: cot, coChuMm };
+}
+
 export function xep360(allMembers: Member[]): Xep360 {
   const ms = membersForPrint(allMembers);
   const byId = new Map(ms.map((m) => [m.id, m]));
@@ -121,14 +160,16 @@ export function xep360(allMembers: Member[]): Xep360 {
   const pitch = dois.length ? caoVung / dois.length : caoVung;
   const khe = Math.min(42, pitch * 0.3); // khe giữa hai hàng đời để đi đường nối
   const caoO = pitch - khe;
-  // Cỡ chữ: chữ hoa >= sàn; tên dài nhất + năm sinh phải lọt chiều cao ô.
-  // Ký tự xếp dọc, mỗi ký tự cao ~0,92 cỡ chữ; chừa 16mm cho năm sinh/phụ.
-  const coTheoCao = (caoO - 16) / Math.max(1, tenDaiNhat * 0.92);
-  const coChuMm = Math.min(5.6, coTheoCao);
+  // Cỡ chữ CHÍNH toàn tờ: chữ hoa luôn >= sàn. Tên thường (<=18 ký tự) vừa
+  // một cột ở cỡ này; tên dài hơn chia 2 cột (xem chiaCotTen) thay vì kéo
+  // nhỏ chữ của cả 943 người — trước đây tên 23 ký tự kéo chữ hoa xuống
+  // 3,0mm < sàn 3,4mm khiến nút tải bị khóa dù tờ vẫn thừa chỗ ngang.
+  const coSan = SAN_CHU_HOA_MM / 0.7;
+  const coChuMm = Math.max(coSan, Math.min(5.6, (caoO - 16) / (18 * 0.92)));
   const chuHoaMm = coChuMm * 0.7;
   const ket: Xep360 = {
     vua: true, kho: KHO_360, o: [], duong: [], tong: ms.length, soDoi,
-    demTheoDoi, coChuMm, chuHoaMm, tenDaiNhat,
+    demTheoDoi, coChuMm, chuHoaMm, tenDaiNhat, tenHaiCot: 0, coChuNhoNhatMm: coChuMm,
   };
   if (ms.length === 0) { ket.vua = false; ket.lyDo = 'Chưa có dữ liệu gia phả để in.'; return ket; }
   if (slot < 7) {
@@ -136,9 +177,13 @@ export function xep360(allMembers: Member[]): Xep360 {
     ket.lyDo = `Đời đông nhất ${dongDongNhat} người, mỗi ô chỉ còn ${slot.toFixed(1)}mm ngang — không vừa khổ 360×240. Hãy dùng Bộ tranh theo chi.`;
     return ket;
   }
-  if (chuHoaMm < SAN_CHU_HOA_MM) {
+  // Chỉ báo không vừa khi hàng đời quá thấp: ngay cả tên chia 2 cột ở cỡ sàn
+  // cũng không lọt (mỗi cột chứa < 6 ký tự). Tên dài thông thường không còn
+  // là lý do khóa bản in.
+  const kyTuMoiCotOSan = Math.floor((caoO - 16) / (coSan * 0.92));
+  if (kyTuMoiCotOSan < 6) {
     ket.vua = false;
-    ket.lyDo = `Tên dài nhất ${tenDaiNhat} ký tự khiến chữ hoa chỉ còn ${chuHoaMm.toFixed(1)}mm (sàn ${SAN_CHU_HOA_MM}mm) — không vừa khổ 360×240. Hãy dùng Bộ tranh theo chi.`;
+    ket.lyDo = `${dois.length} đời khiến mỗi hàng chỉ cao ${caoO.toFixed(0)}mm, chữ hoa không giữ được sàn ${SAN_CHU_HOA_MM}mm — không vừa khổ 360×240. Hãy dùng Bộ tranh theo chi.`;
     return ket;
   }
 
@@ -155,6 +200,9 @@ export function xep360(allMembers: Member[]): Xep360 {
     const batDau = VUNG_CAY.x0 + (rongVung - slotHang * n) / 2;
     const y = VUNG_CAY.y0 + hang * pitch;
     hangNguoi.forEach((m, i) => {
+      const { cotTen, coChuMm: coRieng } = chiaCotTen(m.ho_ten, coChuMm, caoO);
+      if (cotTen.length > 1) ket.tenHaiCot += 1;
+      ket.coChuNhoNhatMm = Math.min(ket.coChuNhoNhatMm, coRieng);
       const o: O360 = {
         member: m,
         x: batDau + i * slotHang + Math.max(0.6, slotHang * 0.06),
@@ -162,6 +210,8 @@ export function xep360(allMembers: Member[]): Xep360 {
         w: slotHang - Math.max(1.2, slotHang * 0.12),
         h: caoO,
         nhanh: nhanh.get(m.id) ?? -1,
+        coChuMm: coRieng,
+        cotTen,
       };
       ket.o.push(o);
       oTheoId.set(m.id, o);
