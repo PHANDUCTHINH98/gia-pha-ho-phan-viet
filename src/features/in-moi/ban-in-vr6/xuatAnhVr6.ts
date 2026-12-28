@@ -19,7 +19,7 @@ export interface TuyChonAnhVr6 {
 }
 
 /** Ảnh khung nét (anh cung cấp sau, ≥9600px); chưa có thì dùng khung thường. */
-const KHUNG = ['/images/print-frame-hd.jpg', '/images/print-frame.webp'];
+const KHUNG = ['/images/nen-full-hd.jpg', '/images/print-frame.webp'];
 const KEY_LAP = 'gia_pha_vr6_nguoi_lap';
 const KEY_THU = 'gia_pha_vr6_nguoi_thu_thap';
 
