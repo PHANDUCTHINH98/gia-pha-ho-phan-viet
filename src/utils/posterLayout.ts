@@ -25,7 +25,7 @@ function docCoKhungCoSanChu(): boolean {
   try { v = import.meta.env.VITE_KHUNG_IN_CO_SAN_CHU; } catch { v = undefined; }
   if (v == null) v = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.VITE_KHUNG_IN_CO_SAN_CHU;
   const t = String(v ?? '').trim().toLowerCase();
-  return true; // nen-full-hd.jpg đã có sẵn chữ tiêu đề/câu đối — không vẽ đè, không phụ thuộc env cũ.
+  return t !== '0' && t !== 'false'; // nen-full-hd.jpg đã có sẵn chữ tiêu đề/câu đối — mặc định không vẽ đè.
 }
 export const KHUNG_IN_CO_SAN_CHU = docCoKhungCoSanChu();
 export const POSTER_ZONES = {
