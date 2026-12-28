@@ -1125,9 +1125,9 @@ export async function renderPosterCanvas(allMembers: Member[], opts?: PosterOpti
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = '/images/print-frame.webp';
+    img.onerror = () => { if (!img.src.endsWith('print-frame.webp')) { img.onerror = () => resolve(null); img.src = '/images/print-frame.webp'; } else resolve(null); }; img.src = '/images/nen-full-hd.jpg';
   });
-  if (frameImg) ctx.drawImage(frameImg, POSTER_FRAME.x, POSTER_FRAME.y, POSTER_FRAME.w, POSTER_FRAME.h);
+  if (frameImg) { const tiLe = Math.min(POSTER_FRAME.w / frameImg.width, POSTER_FRAME.h / frameImg.height); const rw = frameImg.width * tiLe; const rh = frameImg.height * tiLe; ctx.drawImage(frameImg, POSTER_FRAME.x + (POSTER_FRAME.w - rw) / 2, POSTER_FRAME.y + (POSTER_FRAME.h - rh) / 2, rw, rh); }
 
   drawPoster(ctx, layout, members, frameImg, new Date().toLocaleDateString('vi-VN'), { ...opts, khungCoSanChu: khungInCoSanChu() });
   return { canvas, label: 'Khổ lớn 360×240 (xếp theo cành, lệnh 011)' };

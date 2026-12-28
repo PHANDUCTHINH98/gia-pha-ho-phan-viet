@@ -23,7 +23,7 @@ interface Props {
 // Dùng chung tên người lập / thu thập với thẻ Bản in 360×240 mới.
 const KEY_LAP = 'gia_pha_vr6_nguoi_lap';
 const KEY_THU = 'gia_pha_vr6_nguoi_thu_thap';
-const KHUNG = ['/images/print-frame-hd.jpg', '/images/print-frame.webp'];
+const KHUNG = ['/images/nen-full-hd.jpg', '/images/print-frame.webp'];
 const mb = (n: number) => `${(n / 1048576).toFixed(1).replace('.', ',')}MB`;
 const doi = () => new Promise<void>((r) => setTimeout(r, 30)); // nhường giao diện vẽ chữ "Đang…"
 
