@@ -106,7 +106,7 @@ export function drawPoster(
   const fontSpec = POSTER_FONTS[layout.font];
   ctx.fillStyle = '#f7ead0';
   ctx.fillRect(0, 0, POSTER_MM.w, POSTER_MM.h);
-  if (frameImg) ctx.drawImage(frameImg, POSTER_FRAME.x, POSTER_FRAME.y, POSTER_FRAME.w, POSTER_FRAME.h);
+  if (frameImg) { const tiLe = Math.min(POSTER_FRAME.w / frameImg.width, POSTER_FRAME.h / frameImg.height); const rw = frameImg.width * tiLe; const rh = frameImg.height * tiLe; ctx.drawImage(frameImg, POSTER_FRAME.x + (POSTER_FRAME.w - rw) / 2, POSTER_FRAME.y + (POSTER_FRAME.h - rh) / 2, rw, rh); }
   drawPosterTitle(ctx, members, text);
   const mmFont = (weight: number, mm: number, family = fontSpec.family) => {
     ctx.font = `${weight} ${mm}px "${family}", "Be Vietnam Pro", sans-serif`;
