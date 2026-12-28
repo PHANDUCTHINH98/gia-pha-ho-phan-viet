@@ -30,8 +30,8 @@ function docCoKhungCoSanChu(): boolean {
 export const KHUNG_IN_CO_SAN_CHU = docCoKhungCoSanChu();
 export const POSTER_ZONES = {
   border: 23,
-  coupletLeft: 330, // câu đối đỏ trên nen-full-hd.jpg rộng tới ~320mm
-  coupletRight: 330,
+  coupletLeft: 165,
+  coupletRight: 165,
   labelLane: 30, // làn nhãn Đời N 2 dòng (lần 3 mục 4: 42 -> 20mm)
   titleH: 698,
   footerH: 350,
