@@ -69,9 +69,9 @@ export function ve360(ctx: PdfCtx, xep: Xep360, khung: AnhJpeg | null, info: Tho
   ctx.fillStyle = '#f7ead0';
   ctx.fillRect(0, 0, KHO_360.w, KHO_360.h);
   if (khung) { const tiLe = Math.min(KHO_360.w / khung.width, KHO_360.h / khung.height); const rw = khung.width * tiLe; const rh = khung.height * tiLe; ctx.drawImage(khung, (KHO_360.w - rw) / 2, (KHO_360.h - rh) / 2, rw, rh); }
-  // Lớp ngà mờ vùng cây cho chữ/đường nối nổi trên nền, không lấn câu đối.
-  ctx.fillStyle = 'rgba(255,250,235,0.55)';
-  ctx.fillRect(VUNG_CAY.x0 - 30, VUNG_CAY.y0 - 46, VUNG_CAY.x1 - VUNG_CAY.x0 + 60, VUNG_CAY.y1 - VUNG_CAY.y0 + 70);
+  // Bỏ lớp phủ trắng/ngà lớn trên vùng cây (trước đây che một phần câu đối và cắt phần dưới 
+  // Không phủ lớp ngà lên vùng cây: PdfCtx bỏ qua alpha nên lớp mờ thành trắng đục, che câu đối/rồng.
+  // Chữ nằm trong ô trắng riêng, đường nối có quầng kem nên nền/câu đối/rồng hiện đủ.
 
   // Nhãn đời bên trái vùng cây.
   ctx.fillStyle = '#7f1d1d';
