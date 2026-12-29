@@ -127,7 +127,7 @@ const ctx = new PdfCtx(KHO_360.w, KHO_360.h, fonts, 'Barlow Semi Condensed');
 ve360(ctx, xep, null, { ngay: new Date(2026, 11, 28) });
 const pdf = await ghiPdf(ctx, async (b) => b, 'Gia pha 360x240');
 const pdfText = new TextDecoder('latin1').decode(pdf);
-check('PDF hợp lệ', pdfText.startsWith('%PDF'));
+check('PDF hợp lệ', pdfText.startsWith('%PDF')); const ve360Src = readFileSync('src/features/in-moi/ban-in-360x240/ve360.ts', 'utf8'); check('không phủ lớp trắng/ngà lớn che câu đối/rồng',   !ve360Src.includes('rgba(255,250,235') && !/fillRect\(VUNG_CAY/.test(ve360Src));
 check('MediaBox 3600×2400mm', pdfText.includes('/MediaBox [0 0 10204.724 6803.15]'),
   pdfText.match(/\/MediaBox \[[^\]]+\]/)?.[0] ?? 'không thấy MediaBox');
 
